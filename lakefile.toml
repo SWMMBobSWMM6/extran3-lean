@@ -1,0 +1,6 @@
+name = "extran3-lean"
+version = "0.4.0"
+defaultTargets = ["Extran3"]
+
+[[lean_lib]]
+name = "Extran3"

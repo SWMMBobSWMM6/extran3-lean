@@ -1,0 +1,22 @@
+--- /home/claude/swmm5/swmm5.c.orig	2026-12-13 06:33:42.247332851 -0600
++++ solver/swmm5.c	2026-12-13 06:34:02.222090217 -0600
+@@ -74,6 +74,7 @@
+   #include <excpt.h>
+ #endif
+ 
++#include <limits.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+@@ -1590,7 +1591,10 @@
+         #ifdef WINDOWS
+             GetFullPathName((LPCSTR)fname, (DWORD)size, (LPSTR)absPath, NULL);
+         #else
+-            realpath(fname, absPath);
++            {   // realpath needs a PATH_MAX buffer; absPath holds only `size` characters
++                char fullPath[PATH_MAX];
++                if (realpath(fname, fullPath)) sstrncpy(absPath, fullPath, size - 1);
++            }
+         #endif
+     }
+ 

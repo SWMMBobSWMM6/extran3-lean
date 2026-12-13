@@ -1,0 +1,4 @@
+  weir at equal levels 5.0: Q = 4.67653 cfs (sign +)
+51 values compared, 0 differ, largest relative difference 5.00e-06
+circular table against the exact circle: area within 0.00010, width within 0.00005 (rows 2-25), radius within 0.00099 (rows 2-25)
+  rows 1 and 26: width 0.3919 and 0.3919 where the circle has 0; radius 0.01 at zero depth where the circle has 0

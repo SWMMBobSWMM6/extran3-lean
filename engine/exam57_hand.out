@@ -1,0 +1,3 @@
+pipe 1006: full capacity 192 cfs > 107 cfs, so it runs part full; critical depth 2.95 ft at junction 10006
+low (full-pipe friction in 1005): water level at 10001 = 84.60 ft, depth 6.10 ft
+high (friction at critical depth in 1005): water level at 10001 = 87.43 ft, depth 8.93 ft
