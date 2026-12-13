@@ -166,3 +166,6 @@ open Extran3
 #print axioms err_is_inflow_minus_outlet
 #print axioms uniform_rise
 #print axioms err_keeps_fraction
+-- stage 6
+#print axioms no_storage_converged_is_steady
+#print axioms storage_bounds_step

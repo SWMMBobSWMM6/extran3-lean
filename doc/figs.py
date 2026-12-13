@@ -238,3 +238,30 @@ if 'e59p' in S:
     ax[2].text(18, 30, f"{S['trials']['ge1']} models move a foot or more\n({S['trials']['up1']} up, {S['trials']['down1']} down)", fontsize=8)
     fig.set_size_inches(11.0, 4.1); fig.tight_layout(); fig.savefig('doc/figs/stage5.png'); plt.close(fig)
     print('stage 5 figure')
+
+# ---------------- stage 6: manhole storage ----------------
+S = json.load(open('engine/summary.json'))
+if 'grid59' in S:
+    import csv as _csv
+    fig, ax = plt.subplots(1, 2, figsize=(10.0, 3.8), gridspec_kw={'width_ratios': [1.15, 1]})
+    G = S['grid59']
+    sty = {'2.5': '-', '1.25': '--', '.625': ':'}
+    for eng, col, lab in (('a0', RED, 'no storage (the listing)'), ('a12.566', GREEN, 'manhole of 12.566 ft2')):
+        for dt in ('2.5', '1.25', '.625'):
+            pts = [(int(e['itmax']), float(e['depth_10001'])) for e in G if e['engine'] == eng and e['delt'] == dt]
+            ax[0].plot([p[0] for p in pts], [p[1] for p in pts], 'o' + sty[dt], color=col, ms=4, lw=1.4,
+                       label=f'{lab}, DELT {dt.lstrip(".") and dt} s' if True else None)
+    ax[0].axhline(52.13, color=GREY, lw=1, ls='-.', label='steady by hand, 52.13 ft')
+    ax[0].set_xscale('log'); ax[0].set_xlabel('ITMAX, passes allowed in a step'); ax[0].set_ylabel('EXAM59, largest depth at 10001, ft')
+    ax[0].legend(frameon=False, fontsize=6.5, loc='upper left', ncol=1); ax[0].set_ylim(40, 175)
+    R = list(_csv.DictReader(open('engine/stage6_storage.tsv'), delimiter='\t'))
+    a = [float(r['passmove_nostorage']) for r in R]; b = [float(r['passmove_storage']) for r in R]
+    lo = 0.01; cl = lambda x: max(x, lo)
+    ax[1].plot([lo, 300], [lo, 300], color=GREY, lw=.8)
+    ax[1].scatter([cl(x) for x in a], [cl(y) for y in b], s=14, color=[GREEN if y < x - .05 else RED if y > x + .05 else '#c9ced6' for x, y in zip(a, b)])
+    ax[1].set_xscale('log'); ax[1].set_yscale('log'); ax[1].set_xlim(lo, 300); ax[1].set_ylim(lo, 300)
+    ax[1].set_xlabel('no storage: largest move in a peak, ITMAX 8 to 100, ft'); ax[1].set_ylabel('with a 12.566-ft2 manhole, ft')
+    P = S['storage']
+    ax[1].text(0.012, 60, f"moves a foot or more:\n{P['pass_nostorage']['ge1']} decks without storage\n{P['pass_storage']['ge1']} with it", fontsize=8)
+    fig.tight_layout(); fig.savefig('doc/figs/stage6.png'); plt.close(fig)
+    print('stage 6 figure')

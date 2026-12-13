@@ -140,3 +140,18 @@ if os.path.exists('engine/stage5_itmax.tsv'):
                   'c1538_p30': [g(tr[-1]['ERROR']), g(tr[-1]['y10001'])]}
     json.dump(clean(S), open('engine/summary.json', 'w'), indent=1, allow_nan=False)
     print('stage 5:', S['itmax']['i8'], S['itmax']['i100'], S['itmax']['mean30'], S['itmax']['not30']); print(S['trials']); print(S['trace'])
+
+# ---- stage 6: manhole storage at surcharged junctions (engine/stage6_*.tsv) ----
+if os.path.exists('engine/stage6_storage.tsv'):
+    S = json.load(open('engine/summary.json'))
+    R = rd('engine/stage6_storage.tsv')
+    S['storage'] = {'vs_fixed': cmp(R, 'fixed', 'st_card'), 'nr_vs_fixed': cmp(R, 'fixed', 'st_nr'),
+                    'nr_overflow': [r['deck'] for r in R if not ok(g(r['st_nr_max']))],
+                    'nr_mean_finite': round(sum(g(r['st_nr_max']) for r in R if ok(g(r['st_nr_max']))) / sum(1 for r in R if ok(g(r['st_nr_max']))), 2),
+                    'le1': sum(g(r['st_card_max']) <= 1 for r in R), 'gt5': sum(g(r['st_card_max']) > 5 for r in R)}
+    for k in ('nostorage', 'storage'):
+        v = [g(r['passmove_' + k]) for r in R]
+        S['storage']['pass_' + k] = {'ge01': sum(x >= .1 for x in v), 'ge1': sum(x >= 1 for x in v), 'ge5': sum(x >= 5 for x in v)}
+    S['grid59'] = [dict(r) for r in rd('engine/stage6_exam59_grid.tsv')]
+    json.dump(clean(S), open('engine/summary.json', 'w'), indent=1, allow_nan=False)
+    print('stage 6:', {k: v for k, v in S['storage'].items() if k not in ('vs_fixed', 'nr_vs_fixed')}); print(S['storage']['vs_fixed']); print(S['storage']['nr_vs_fixed'])

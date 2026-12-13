@@ -108,4 +108,56 @@ example : (312 : Rat) / 100 < (chainPasses demo 100 (0, 0)).2 ∧ (chainPasses d
 example : (895 : Rat) / 100 < errSum demo (chainPasses demo 30 (0, 0)).1 (chainPasses demo 30 (0, 0)).2 := by
   decide +kernel
 
+
+/-! ## Stage 6: a little storage at each surcharged junction
+
+`engine/storage.patch.py` gives each surcharged junction a surface area AMIN, so its continuity
+reads AMIN (Y - Y0) / DELT = SUMQS.  In the chain model that adds `sigma` = AMIN/DELT times the
+rise since the start of the step to each residual. -/
+structure ChainS where
+  I : Rat
+  a : Rat
+  b : Rat
+  h0 : Rat
+  sigma : Rat
+  h1o : Rat
+  h2o : Rat
+
+def r1s (c : ChainS) (h1 h2 : Rat) : Rat := c.I - c.a * (h1 - h2) - c.sigma * (h1 - c.h1o)
+def r2s (c : ChainS) (h1 h2 : Rat) : Rat :=
+  c.a * (h1 - h2) - c.b * (h2 - c.h0) - c.sigma * (h2 - c.h2o)
+
+/-- Without storage, a step that has converged (both residuals zero) has put the heads at the
+steady answer for the step's inflow, whatever they were at the start of the step: the whole
+surcharged run is filled in one step.  The passes are what walk the heads there, which is why
+the number allowed decides how far a step gets. -/
+theorem no_storage_converged_is_steady (c : ChainS) (hs : c.sigma = 0)
+    (h1 h2 : Rat) (e1 : r1s c h1 h2 = 0) (e2 : r2s c h1 h2 = 0) :
+    c.b * (h2 - c.h0) = c.I ∧ c.a * (h1 - h2) = c.I := by
+  unfold r1s at e1
+  unfold r2s at e2
+  rw [hs] at e1 e2; constructor <;> grind
+
+/-- With storage, a converged step can raise the two heads together by no more than the step's
+inflow over sigma: the volume the step brings, spread over the manholes. -/
+theorem storage_bounds_step (c : ChainS) (hs : 0 < c.sigma) (h1 h2 : Rat)
+    (e1 : r1s c h1 h2 = 0) (e2 : r2s c h1 h2 = 0) (hout : 0 ≤ c.b * (h2 - c.h0)) :
+    (h1 - c.h1o) + (h2 - c.h2o) ≤ c.I / c.sigma := by
+  unfold r1s at e1
+  unfold r2s at e2
+  have key : c.sigma * ((h1 - c.h1o) + (h2 - c.h2o)) ≤ c.I := by grind
+  generalize (h1 - c.h1o) + (h2 - c.h2o) = x at key ⊢
+  have hx : x = c.sigma * x / c.sigma := by
+    rw [Rat.div_def, Rat.mul_comm c.sigma x, Rat.mul_assoc, Rat.mul_inv_cancel _ (by grind), Rat.mul_one]
+  rw [hx, Rat.div_def, Rat.div_def]
+  exact Rat.mul_le_mul_of_nonneg_right key (Rat.le_of_lt (Rat.inv_pos.mpr hs))
+
+/-- The demo chain with sigma = 5 (about 12.5 ft2 of manhole over a 2.5-s step), heads starting
+at zero.  The converged step raises junction 2 by 330/373 ft (0.88 ft), against the 10 ft the
+same step reaches with no storage. -/
+def demoS : ChainS := { I := 10, a := 99, b := 1, h0 := 0, sigma := 5, h1o := 0, h2o := 0 }
+
+example : r1s demoS (350 / 373) (330 / 373) = 0 ∧ r2s demoS (350 / 373) (330 / 373) = 0 := by
+  decide +kernel
+
 end Extran3
