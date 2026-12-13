@@ -135,7 +135,10 @@ python3 -I engine/sweep3.py DECKS INPS BIN OUT > engine/sweep3_4.tsv
 
 ## Licence
 
-Not yet chosen (the SWMM 1 Lean repository of this series uses MIT).
+MIT, see `LICENSE`. It covers the Lean, the scripts, the harnesses and the documents of this
+project. EXTRAN III itself (the 1981 listing, in `engine/blkdat.f` and quoted in the Lean files)
+was written for the U.S. EPA by Camp Dresser & McKee. `engine/swmm524_realpath.patch` is a
+change to EPA SWMM 5.2.4, which is in the public domain.
 
 ## AI use
 

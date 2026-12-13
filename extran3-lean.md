@@ -10,6 +10,7 @@ engine: gfortran 13.3.0, -std=legacy -ffixed-line-length-72 -fno-automatic -fini
 reference: EPA SWMM 5.2.4, USEPA/Stormwater-Management-Model tag v5.2.4 (commit 7952ca83), gcc 13.3.0 -O2, with engine/swmm524_realpath.patch (public domain)
 units: US customary, as the listing (ft, cfs, ft3, g = 32.2)
 links: {repo: "https://github.com/SWMMBobSWMM6/extran3-lean.", document: "EXTRAN III Lean Findings.docx", archive: extran3-lean.zip}
+license: MIT
 ai_use: written with Claude (Anthropic) at Robert Dickinson's direction; see AI use
 ---
 
@@ -201,7 +202,7 @@ See README.md, "Build" and "The engine side".
 
 EXTRAN III: Larry A. Roesner, Robert P. Shubinski and John A. Aldrich, Camp Dresser & McKee,
 Extended Transport Model (EXTRAN) User's Manual, April 1981, for the U.S. EPA. Lean 4: the
-Lean FRO and contributors. Licence for this project: not yet chosen.
+Lean FRO and contributors. Licence for this project: MIT (`LICENSE`).
 
 ## AI use
 
