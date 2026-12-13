@@ -1,11 +1,11 @@
 ---
 name: extran3-lean
-version: 0.4.0
+version: 0.5.0
 date: 2026-12-13
 author: Robert Dickinson
 subject: EXTRAN III (SWMM Version III Extended Transport block), CDM listing dated 20-MAY-81
 source: port/ of extran3-1981.zip (the listing of manual pp. 167-228, transcribed from OCR); port_fixed/ for the bugs-fixed build
-lean: 4.24.0, core only (no Mathlib); 168 theorems, 44 examples, 16 files; no sorry, no native_decide; axioms propext, Classical.choice, Quot.sound
+lean: 4.24.0, core only (no Mathlib); 171 theorems, 48 examples, 17 files; no sorry, no native_decide; axioms propext, Classical.choice, Quot.sound
 engine: gfortran 13.3.0, -std=legacy -ffixed-line-length-72 -fno-automatic -finit-local-zero -O0
 reference: EPA SWMM 5.2.4, USEPA/Stormwater-Management-Model tag v5.2.4 (commit 7952ca83), gcc 13.3.0 -O2, with engine/swmm524_realpath.patch (public domain)
 units: US customary, as the listing (ft, cfs, ft3, g = 32.2)
@@ -19,7 +19,7 @@ ai_use: written with Claude (Anthropic) at Robert Dickinson's direction; see AI 
 ## What it does
 
 Transcribes routines of EXTRAN III into Lean 4 functions over exact rationals, proves what
-they do for every input, and runs the compiled Fortran on the same inputs. Output: 168
+they do for every input, and runs the compiled Fortran on the same inputs. Output: 171
 theorems, 20 findings graded High, Medium, Low or Info, two trial engines, three test decks,
 sweep tables for 171 decks, and a comparison of four EXTRAN III engines with EPA SWMM 5.2.4
 on the same 171 decks.
@@ -57,6 +57,7 @@ properties a theorem needs).
 | Steady full-pipe flow from the update: V^2 (ROUGH LEN) = g dH R^(4/3) | TRANSX 144-150 | `steady_flow` |
 | Orifice pipe: wave takes two steps to cross; length at least 200 ft | INDATA 396-397 | `orifice_pipe_courant`, `orifice_pipe_min_length` |
 | A pipe with no invert offsets never gets a critical section; a critical section needs a drop | HEAD 28-52 | `no_offset_never_critical`, `critDown_needs_drop`, `critUp_needs_drop` |
+| ERROR of a surcharged run depends on its outlet flow alone; a uniform head rise leaves the upstream imbalance unchanged | TRANSX 330, 335 | `err_is_inflow_minus_outlet`, `uniform_rise` |
 | Positive flow: downstream surface-area share runs 0 to 1 with no step; FASNH computed only where it is a fraction | HEAD 51-53 | `positive_drop`, `down_share_no_step`, `blend_range` |
 | A dry pipe gives each junction BMID LEN / 2 > 0 of surface area | HEAD 93-105 | `dry_share_pos` |
 | SWMM 5's relaxed form acts only when the new flow is opposite and larger; the mean of two opposite flows is at most half the larger | dwflow.c 263-267 | `relaxed_reverses_iff`, `swmm5_acts_less`, `avg_bounded` |
@@ -82,7 +83,7 @@ properties a theorem needs).
 | X3-15 | Info | HEAD 129, TRANSX 473 | Two rules for conduit volume differ by LEN (ANL+ANH-2AMID)/4 | `vol_rules_differ`, `vol_rules_agree_rect` | none |
 | X3-16 | Info | TRANSX 273, 364 | Outfall totals differ by 0.5 DELT (Q0 - Qn) | `outfall_bookkeeping` | Example 1: -8.7516 ft3 both ways |
 | X3-17 | Low | TRANSX 223-224, 338 | TOL has no floor: zero where the surcharged junctions' conduits carry no flow | `tol_zero_of_zero_flows`, `zero_tol_needs_exact_zero` | 164 decks: TOL below 0.01 cfs on 306,889 of 477,277 surcharged steps (50 decks); 72,287 of the 72,902 steps that stop at 30 iterations. 7 examples: none |
-| X3-19 | Medium | TRANSX 223, 338 | A smaller SURTOL moves results away from SWMM 5 and makes more water | none (measured) | EXAM59, junction 10001, bugs fixed, SURTOL 0.5 / 0.3 / 0.2 / 0.1 / 0.05 / 0.02 / 0.01 / 0.005: 52.14 / 52.14 / 56.92 / 63.19 / 67.62 / 69.84 / 69.65 / 69.67 ft; continuity 0.03 / -0.41 / -0.72 / -1.24 / -1.48 / -1.09 / -0.98 / -0.86 %; SWMM 5 52.44 ft. 164 decks at 0.5 then 0.05: 33 further from SWMM 5 (16 by 1 ft or more), 14 closer (3); mean largest difference 3.38, 3.68, 3.70 ft at 0.5, 0.05, 0.005 |
+| X3-19 | High | TRANSX 324-344 | The surcharge iteration (Jacobi: each junction moved by its own SUMQS/SUMAL) stops wherever its pass limit stops it; tighter SURTOL or more passes raise peaks. SWMM 5.2.4 SURCHARGE_METHOD EXTRAN (dynwave.c 719-735) does the same | `err_is_inflow_minus_outlet`, `uniform_rise`, `err_keeps_fraction`; two-junction demo (I 10, a 99, b 1): second head +0.27 / +1.05 / +3.12 ft after 8 / 30 / 100 passes, ERROR 9.73 / 8.95 / 6.88 cfs | EXAM59 10001 (steady by hand 52.13 ft): EXTRAN III bugs fixed, SURTOL 0.05, ITMAX 1 / 2 / 4 / 8 / 15 / 30 / 60 / 100: 52.14 / 52.14 / 52.14 / 52.14 / 57.78 / 67.62 / 83.70 / 98.05 ft; SWMM 5.2.4 MAX_TRIALS same: 17.02 / 52.13 / 52.13 / 52.44 / 58.33 / 70.20 / 87.01 / 100.77 ft; at 0.5 s step: 15.83 / 41.97 / 108.94 / 125.24 / 157.77 / 168.22 / 182.00 / 182.00 ft. Trace cycle 1536 (ITMAX 30): ERROR 33.59 cfs at pass 0, 33.09 at pass 30, TOL 3.88; depth 6.01 to 29.76 ft in one step. 164 decks bugs fixed, ITMAX 8 vs 30: 24 closer to SWMM 5, 4 further, mean 3.97 to 3.24 ft; 100 vs 30: 7 closer, 6 further, mean 5.92 ft. EXAM57 ITMAX 8 / 10 / 30 / 100: 15.39 / 17.87 / 43.48 / 117.77 ft (SWMM 5 6.75). SWMM 5.2.4, 164 models, 8 to 100 trials: some node's peak moves >= 0.1 ft in 63, >= 1 ft in 39 (31 up, 8 down), >= 5 ft in 9. Stage 4 SURTOL data: SURTOL 0.5 / 0.05 / 0.01: 52.14 / 67.62 / 69.65 ft; 164 decks 0.5 vs 0.05: 33 further, 14 closer | EXAM59, junction 10001, bugs fixed, SURTOL 0.5 / 0.3 / 0.2 / 0.1 / 0.05 / 0.02 / 0.01 / 0.005: 52.14 / 52.14 / 56.92 / 63.19 / 67.62 / 69.84 / 69.65 / 69.67 ft; continuity 0.03 / -0.41 / -0.72 / -1.24 / -1.48 / -1.09 / -0.98 / -0.86 %; SWMM 5 52.44 ft. 164 decks at 0.5 then 0.05: 33 further from SWMM 5 (16 by 1 ft or more), 14 closer (3); mean largest difference 3.38, 3.68, 3.70 ft at 0.5, 0.05, 0.005 |
 | X3-20 | Info | HEAD 44-46 | Adverse flow out of a drop: upstream junction's surface-area share steps from 1 to 0 at YNL = YC, with no blend | `adverse_drop`, `up_share_steps` | none |
 | X3-18 | Info | INDATA 398, 739 | Orifice pipe: V^2 = Cd^2 2g dH x (2.208/1.49^2) x (R^1.33333/R^1.34) | `orifice_pipe_velocity` | none |
 
@@ -175,7 +176,7 @@ Confirmed: 1 (`trap_printed_ge_fixed`), 3 (`rect_printed_ge_8_true`), 4 (`head86
 
 ## Checks
 
-- `lake build`: 19 jobs, no errors. `Axioms.lean`: 161 public theorems; 138 use propext, Classical.choice, Quot.sound; 8 propext and Quot.sound; 1 propext; 14 none.
+- `lake build`: 20 jobs, no errors. `Axioms.lean`: 164 public theorems; 141 use propext, Classical.choice, Quot.sound; 8 propext and Quot.sound; 1 propext; 14 none.
 - `tools/tables.py`: `Tables.lean` holds the listing's 390 table values; both ports have the same BLOCK DATA.
 - `engine/compare.py`: 51 Lean values against compiled HYDRAD and BOUND, 0 differ, largest relative difference 5e-6. Circular table against the exact circle: area within 0.0001, width within 0.00005, radius within 0.001 (rows 2-25).
 - Engine: the seven manual examples reproduce the archived reports byte for byte. Instrumented reports, with their ` LEAN` lines removed, equal the plain reports for 7 of 7 examples (both builds) and 164 of 164 SWMM 4 decks. The stage 1 sweep tables are unchanged when rerun with the stage 2 counters.
@@ -191,7 +192,7 @@ Confirmed: 1 (`trap_printed_ge_fixed`), 3 (`rect_printed_ge_8_true`), 4 (`head86
 5. X3-5, X3-6 and X3-18 have no engine run.
 6. X3-10: the engine without the rule is a trial; 10 decks move away from SWMM 5 without it (bugs-fixed build). No replacement rule is offered. SWMM4_EXAM59 (67.62 against 52.44 ft) is the same in all four engines; it is the surcharge tolerance (X3-19).
 7. SWMM 5 is a different program run on the workbench's translation (`deck2inp.js`): a difference is not by itself an error in either. Only largest junction depth was compared, not flows, timing or volumes. In 103 of 164 decks the largest difference is the same in all four engines ; only the largest few were traced (stage 4).
-9. X3-19 is measured, not proved; cause not found. The counter `engine/edge.patch.py` cleared one suspect but gives a figure for Example 6 that is not credible. X3-20 has no engine run.
+9. X3-19: the Lean model is linear, without inertia; the overshoot is measured. Whether a fully converged step gives the right peak is not settled (neither program converges in 100 passes in EXAM59's transient). Stage 3's agreement with SWMM 5 is partly both programs stopping at similar pass counts. `engine/edge.patch.py` (stage 4) gives a figure for Example 6 that is not credible. X3-20 has no engine run.
 8. The SWMM 4 decks are run as translated by the workbench's `swmm4.js`.
 
 ## How to reproduce
@@ -216,6 +217,7 @@ Fortran says rests on reading the two side by side. Bob is responsible for what 
 
 ## Changes
 
+- `0.5.0 (2026-12-13)`: stage 5: X3-19 traced to the Jacobi surcharge pass (raised to High); EXAM59 and EXAM57 against ITMAX; EPA SWMM 5.2.4 shown to share it (MAX_TRIALS, ROUTING_STEP, 164 models); EXAM59 steady depths by hand; `Iteration.lean` (171 theorems).
 - `0.4.0 (2026-12-13)`: stage 4: each fix by itself against SWMM 5; seven forms of the reversal rule (none beats removal; SWMM 5's dwflow.c line quoted); X3-19 (SURTOL) and X3-20 (HEAD adverse-flow share) added; EXAM10, EXAM17, EXAM33 traced to SWMM 5 dead ends, SWMM4_EXAM59 to SURTOL; HEAD case logic and rule forms in Lean (168 theorems).
 - `0.3.0 (2026-12-13)`: stage 3: EPA SWMM 5.2.4 built natively (one changed line) and run on all 171 decks; four EXTRAN III engines compared with it. Corrects 0.2.0 on X3-10: EXAM68 is not evidence for the rule (22.26 ft fixed, with or without it; SWMM 5 22.42 ft). Removes the note that no SWMM 5 run was made.
 - `0.2.0 (2026-12-13)`: stage 2: EXAM57 traced to the reversal rule (X3-10 raised to High); trial engine without the rule over 171 decks; two-tank decks for the weir (X3-1 lowered to Low); split of the made water (X3-4); TOL has no floor (X3-17); INFLOW and the orifice pipe in Lean (X3-18).

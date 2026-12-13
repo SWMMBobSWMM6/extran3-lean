@@ -2,7 +2,7 @@
 
 Lean 4 proofs about EXTRAN III, the Extended Transport block of SWMM Version III
 (Camp Dresser & McKee, 1981), with the compiled program run beside them and EPA SWMM 5.2.4 as an outside reference.
-Stages 1 to 4, v0.4.0, 13 December 2026.
+Stages 1 to 5, v0.5.0, 13 December 2026.
 
 The Fortran is the listing printed in the 1981 user's manual, as transcribed in the
 EXTRAN III reconstruction project (`port/` of `extran3-1981.zip`). Each Lean file quotes the
@@ -21,6 +21,7 @@ listing lines it transcribes, with their routine and line number.
 | `Extran3/HeadCase.lean` | HEAD 28-52, 93-105: which end gets a critical section; a dry pipe's surface area (stage 4) | 11 |
 | `Extran3/Momentum.lean` | TRANSX 144-162, 256-258: the flow update, the reversal rule | 14 |
 | `Extran3/Reversal.lean` | forms of the reversal rule, with SWMM 5's dwflow.c 263-267 (stage 4) | 7 |
+| `Extran3/Iteration.lean` | TRANSX 324-344: the surcharge pass, in a two-junction model (stage 5) | 3 |
 | `Extran3/Junction.lean` | TRANSX 129-181, 314-316, 355-364: continuity | 11 |
 | `Extran3/Surcharge.lean` | TRANSX 208-225, 307-340: surcharged heads, ERROR, TOL | 20 |
 | `Extran3/Bound.lean` | BOUND 128-154, 175-235: submerged weir, pumps | 21 |
@@ -29,8 +30,8 @@ listing lines it transcribes, with their routine and line number.
 | `Extran3/Inflow.lean` | INFLOW 96-141: inflow from the hydrograph cards (stage 2) | 5 |
 | `Extran3/Orifice.lean` | INDATA 392-398, 739: an orifice made into a pipe (stage 2) | 4 |
 
-168 theorems and 44 worked examples. Core Lean 4.24.0, no Mathlib, no `sorry`, no
-`native_decide`. `lake env lean Axioms.lean` prints the axioms of the 161 public theorems:
+171 theorems and 48 worked examples. Core Lean 4.24.0, no Mathlib, no `sorry`, no
+`native_decide`. `lake env lean Axioms.lean` prints the axioms of the 164 public theorems:
 propext, Classical.choice and Quot.sound only.
 
 ## Build
@@ -69,6 +70,9 @@ lake env lean Check.lean > engine/lean_values.txt      # worked values for the e
 | `engine/reversal_variants.py` | stage 4: 16 engines, four forms of the reversal rule at each of its two places |
 | `engine/score.py`, `sweep3lib.py` | one engine over the decks against the SWMM 5 reports of `sweep3.py` |
 | `engine/stage4_fixes.tsv`, `stage4_rule.tsv`, `stage4_surtol.tsv`, `exam59_surtol.tsv`, `leftover_classes.json` | stage 4 results |
+| `engine/trace.patch.py`, `stage5_trace.tsv` | stage 5: every pass of the surcharge iteration in chosen cycles; changes no result |
+| `engine/exam59_passes.py`, `stage5_exam59.tsv`, `exam59_steady.py` | stage 5: EXAM59 against the pass limit in both programs; its steady depths by hand |
+| `engine/trials_sweep.py`, `stage5_swmm_trials.tsv`, `stage5_itmax.tsv` | stage 5: 164 SWMM 5 models at MAX_TRIALS 8, 30, 100; 164 decks at ITMAX 8, 30, 100 |
 | `engine/edge.patch.py` | a counter tried for X3-19; its Example 6 figure is not credible and it is not relied on |
 | `engine/summarize.py`, `summary.json` | the numbers the document quotes, from the tables |
 | `doc/figs.py`, `doc/build_docx.js` | figures and the findings document |
@@ -78,7 +82,7 @@ lake env lean Check.lean > engine/lean_values.txt      # worked values for the e
 See `EXTRAN III Lean Findings.docx` and `extran3-lean.md`. In short:
 
 - **X3-10 (High).** The two lines meant to stop a flow reversing in one step (TRANSX 258, 288) replace a flow of any size by 0.001 cfs. In the SWMM 4 deck EXAM57 they act 406 times, on flows of up to 1,174 cfs, and the depth at the head of the system reaches 43.48 ft where a hand estimate gives 6.1 to 8.9 ft; without them it reaches 9.22 ft, and EPA SWMM 5.2.4 gives 6.75 ft. With the ten known bugs fixed, taking the two lines out moves 32 of the 164 SWMM 4 decks toward SWMM 5 and 10 away (largest move away 2.35 ft).
-- **X3-19 (Medium).** A tighter surcharge tolerance moves results away from SWMM 5. EXAM59 at SURTOL 0.5: 52.14 ft at junction 10001 (SWMM 5: 52.44); at 0.05: 67.62 ft; at 0.01: 69.65 ft. Over 164 decks, 0.5 against 0.05 on the bugs-fixed build: 33 decks further from SWMM 5, 14 closer. Measured, cause not found.
+- **X3-19 (High).** The surcharge iteration moves each surcharged junction by its own imbalance alone (TRANSX 330). When a run of surcharged junctions is short of outlet, all their heads rise together, the imbalance hardly falls, and the step ends wherever the pass limit ends it. EXAM59 at junction 10001, bugs fixed, SURTOL 0.05: ITMAX 8 gives 52.14 ft (the steady depth by hand is 52.13), 30 gives 67.62, 100 gives 98.05. EPA SWMM 5.2.4 uses the same algorithm (dynwave.c 719-735) and does the same: MAX_TRIALS 8 gives 52.44 ft, 30 gives 70.20, 100 gives 100.77; at a 0.5-s step, 125.24 at 8 trials. Over 164 SWMM 5 models, going from 8 to 100 trials moves some node's peak depth a foot or more in 39 (31 up).
 - **X3-3 (Medium).** The surcharge test sums imbalances with their signs, and a junction that drops out of surcharge during the iteration is skipped (TRANSX 308-344). Example 6, cycle 566: the test passes at 0.000 cfs with one junction out by 98.65 cfs.
 - **X3-4 (Medium).** In the manual's seven examples the water the report says was made appears mainly in the steps with a surcharged junction. Half to three quarters of it is conduit volume moved by surcharged heads, which no junction equation pays for; the remaining quarter to a third is open.
 - **X3-1 (Low).** A submerged weir's factor is 0.1, not 0, at equal levels (BOUND 134): 4.677 cfs with no head across the weir in the compiled BOUND. In a whole model the reversal rule holds the weir at 0.001 cfs and hides this; without the rule the weir carries +5 and -5 cfs in turn.
@@ -130,7 +134,8 @@ python3 -I engine/sweep3.py DECKS INPS BIN OUT > engine/sweep3_4.tsv
 - No whole-model run shows X3-2 changing a result.
 - SWMM 5 is a different program run on the workbench's translation of each deck. A difference from it is not by itself an error in either. Only the largest depth at each junction was compared, not flows, timing or volumes. SWMM 5's own routing continuity error is over 1 % in 49 of the 164 models (on the other 115 the counts are 16 closer, 6 further for the rule; 16 closer, none further for the fixes).
 - In 103 of the 164 decks the largest difference from SWMM 5 is the same in all four engines. Only the largest few were traced (stage 4).
-- X3-19 is measured, not proved, and its cause is not found. X3-20 has no engine run.
+- X3-19: the Lean model is linear and has no inertia; the overshoot is measured. Whether a fully converged step would give the right peak is not settled. X3-20 has no engine run.
+- Stage 3 scored EXTRAN III against SWMM 5 at its default 8 trials; part of the agreement found is two programs stopping their iterations at similar places (X3-19).
 - The engine without the reversal rule is a trial: 10 decks move away from SWMM 5 without it, and no replacement rule is offered.
 
 ## Licence

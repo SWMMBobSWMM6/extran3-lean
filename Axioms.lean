@@ -162,3 +162,7 @@ open Extran3
 #print axioms relaxed_reverses_iff
 #print axioms swmm5_acts_less
 #print axioms avg_bounded
+-- stage 5
+#print axioms err_is_inflow_minus_outlet
+#print axioms uniform_rise
+#print axioms err_keeps_fraction

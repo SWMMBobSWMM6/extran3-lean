@@ -206,3 +206,35 @@ if 'fixes' in S:
     ax[2].set_ylim(45, 75); ax[2].legend(frameon=False, fontsize=8, loc='lower right')
     fig.tight_layout(); fig.savefig('doc/figs/stage4.png'); plt.close(fig)
     print('stage 4 figure')
+
+# ---------------- stage 5: the pass limit ----------------
+S = json.load(open('engine/summary.json'))
+if 'e59p' in S:
+    fig, ax = plt.subplots(1, 3, figsize=(11.0, 3.6), gridspec_kw={'width_ratios': [1.05, 1.2, 1]})
+    E = S['e59p']
+    for prog, step, col, lab in (('EXTRAN III', '2.5', RED, 'EXTRAN III, ITMAX (SURTOL 0.05)'), ('SWMM 5.2.4', '2.5', BLUE, 'SWMM 5.2.4, MAX_TRIALS, 2.5 s'),
+                                 ('SWMM 5.2.4', '0.5', '#8a94a6', 'SWMM 5.2.4, MAX_TRIALS, 0.5 s')):
+        pts = [(float(e['value']), float(e['depth_10001'])) for e in E if e['program'] == prog and e['step_s'] == step]
+        ax[0].plot([p[0] for p in pts], [p[1] for p in pts], 'o-', color=col, ms=4, label=lab)
+    ax[0].axhline(52.13, color=GREY, ls='--', lw=1.1, label='steady by hand, 52.13 ft')
+    ax[0].set_xscale('log'); ax[0].set_xlabel('passes allowed in a time step'); ax[0].set_ylabel('EXAM59, largest depth at 10001, ft')
+    ax[0].legend(frameon=False, fontsize=7, loc='upper left'); ax[0].set_ylim(0, 200)
+    import csv as _csv
+    tr = list(_csv.DictReader(open('engine/stage5_trace.tsv'), delimiter='\t'))
+    x = list(range(len(tr)))
+    ax[1].plot(x, [float(r['y10001']) for r in tr], color=RED, lw=1.6, label='depth at 10001, ft')
+    ax[1].plot(x, [float(r['y10006']) for r in tr], color=AMBER, lw=1.2, label='depth at 10006, ft')
+    ax[1].plot(x, [float(r['ERROR']) for r in tr], color=BLUE, lw=1.2, label='ERROR, cfs')
+    ax[1].plot(x, [float(r['TOL']) for r in tr], color=BLUE, lw=1, ls=':', label='TOL, cfs')
+    for k, c in enumerate(('1536', '1537', '1538')):
+        i0 = next(i for i, r in enumerate(tr) if r['cycle'] == c); ax[1].axvline(i0, color='#c9ced6', lw=.8)
+        ax[1].text(i0 + 1, 52, f'cycle {c}', fontsize=7.5, color=GREY)
+    ax[1].set_xlabel('pass, three time steps of 31 passes'); ax[1].set_ylim(0, 56); ax[1].legend(frameon=False, fontsize=7, loc='upper center', bbox_to_anchor=(0.5, -0.2), ncol=2)
+    T = list(_csv.DictReader(open('engine/stage5_swmm_trials.tsv'), delimiter='\t'))
+    mv = sorted((float(r['maxmove8_100']) for r in T if r['maxmove8_100']), key=lambda m: -abs(m))
+    ax[2].bar(range(len(mv)), mv, color=[RED if m >= 1 else GREEN if m <= -1 else '#c9ced6' for m in mv], width=1.0)
+    ax[2].set_xlabel('164 SWMM 5 models, largest move first'); ax[2].set_ylabel('peak depth at 100 trials minus at 8, ft\n(the node that moves most)')
+    ax[2].set_ylim(-12, 50); ax[2].set_xlim(-2, 80); ax[2].axhline(0, color=GREY, lw=.8)
+    ax[2].text(18, 30, f"{S['trials']['ge1']} models move a foot or more\n({S['trials']['up1']} up, {S['trials']['down1']} down)", fontsize=8)
+    fig.set_size_inches(11.0, 4.1); fig.tight_layout(); fig.savefig('doc/figs/stage5.png'); plt.close(fig)
+    print('stage 5 figure')

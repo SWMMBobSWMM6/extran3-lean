@@ -123,3 +123,20 @@ if os.path.exists('engine/stage4_fixes.tsv'):
     print('stage 4:', {k: (v['closer'], v['same'], v['further'], v['mean']) for k, v in S['fixes'].items()})
     print({k: (v['closer'], v['further'], v['mean'], v['overflow']) for k, v in S['rule']['fixed'].items()})
     print(S['surtol']['t05'], S['surtol']['mean50'], S['leftover'])
+
+# ---- stage 5: the pass limit (engine/stage5_*.tsv) ----
+if os.path.exists('engine/stage5_itmax.tsv'):
+    S = json.load(open('engine/summary.json'))
+    R = rd('engine/stage5_itmax.tsv')
+    S['itmax'] = {'i8': cmp(R, 'i30', 'i8'), 'i100': cmp(R, 'i30', 'i100'), 'mean30': round(sum(g(r['i30_max']) for r in R) / len(R), 2),
+                  'not30': sum(1 for r in R if abs(g(r['i30_max']) - g(next(x for x in rd('engine/sweep3_4.tsv') if x['deck'] == r['deck'])['fixed_max'])) > 1e-6)}
+    T = rd('engine/stage5_swmm_trials.tsv'); mv = [g(r['maxmove8_100']) for r in T if ok(g(r['maxmove8_100']))]
+    S['trials'] = {'models': len(mv), 'ge01': sum(abs(m) >= .1 for m in mv), 'ge1': sum(abs(m) >= 1 for m in mv), 'up1': sum(m >= 1 for m in mv), 'down1': sum(m <= -1 for m in mv),
+                   'ge5': sum(abs(m) >= 5 for m in mv), 'ge1_30': sum(g(r['maxmove8_30']) >= 1 for r in T if ok(g(r['maxmove8_30']))),
+                   'top': [[r['model'], r['node'], g(r['depth8']), g(r['depth30']), g(r['depth100'])] for r in sorted(T, key=lambda r: -abs(g(r['maxmove8_100']) or 0))[:6]]}
+    S['e59p'] = [dict(r) for r in rd('engine/stage5_exam59.tsv')]
+    tr = rd('engine/stage5_trace.tsv')
+    S['trace'] = {'c1536_p0': [g(tr[0]['ERROR']), g(tr[0]['y10001'])], 'c1536_p30': [g(tr[30]['ERROR']), g(tr[30]['y10001'])], 'tol': g(tr[0]['TOL']),
+                  'c1538_p30': [g(tr[-1]['ERROR']), g(tr[-1]['y10001'])]}
+    json.dump(clean(S), open('engine/summary.json', 'w'), indent=1, allow_nan=False)
+    print('stage 5:', S['itmax']['i8'], S['itmax']['i100'], S['itmax']['mean30'], S['itmax']['not30']); print(S['trials']); print(S['trace'])
