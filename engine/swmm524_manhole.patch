@@ -1,0 +1,86 @@
+--- a/src/solver/dynwave.c
++++ b/src/solver/dynwave.c
+@@ -633,6 +633,28 @@
+ 
+ //=============================================================================
+ 
++//  extran3-lean stage 8: water held in a surcharged junction's manhole
++//  (MinSurfArea above the crown), counted as node volume
++double dynwave_manholeVolume(int i, double y)
++{
++    double yCrown;
++    if ( SurchargeMethod != EXTRAN || Node[i].type != JUNCTION ) return 0.0;
++    yCrown = Node[i].crownElev - Node[i].invertElev;
++    if ( yCrown <= 0.0 || y <= yCrown ) return 0.0;
++    return MinSurfArea * (y - yCrown);
++}
++
++//  node volume at depth y: SWMM's own volume (scaled from the full volume
++//  as it was before the manhole was added to it) plus the manhole
++double dynwave_nodeVolume(int i, double y)
++{
++    double base;
++    if ( Node[i].type == STORAGE ) return node_getVolume(i, y);
++    base = Node[i].fullVolume - dynwave_manholeVolume(i, Node[i].fullDepth);
++    if ( Node[i].fullDepth <= 0.0 ) return dynwave_manholeVolume(i, y);
++    return base * (y / Node[i].fullDepth) + dynwave_manholeVolume(i, y);
++}
++
+ void setNodeDepth(int i, double dt)
+ //
+ //  Input:   i  = node index
+@@ -729,6 +751,12 @@
+                       Xnode[i].sumdqdh) * exp(-15.0 * f);
+         }
+ 
++        // --- trial (extran3-lean stage 7): a surcharged node keeps a surface
++        //     area of MinSurfArea, so its continuity reads
++        //     MinSurfArea * (yNew - yOld) / dt = dQ
++        denom += MinSurfArea / dt;
++        dQ -= MinSurfArea * (yLast - yOld) / dt;
++
+         // --- compute new estimate of node depth
+         if ( denom == 0.0 ) dy = 0.0;
+         else dy = corr * dQ / denom;
+@@ -752,7 +780,7 @@
+     {
+         yNew = getFloodedDepth(i, canPond, dV, yNew, yMax, dt);
+     }
+-    else Node[i].newVolume = node_getVolume(i, yNew);
++    else Node[i].newVolume = dynwave_nodeVolume(i, yNew);
+ 
+     // --- compute change in depth w.r.t. time
+     Xnode[i].dYdT = fabs(yNew - yOld) / dt;
+--- a/src/solver/flowrout.c
++++ b/src/solver/flowrout.c
+@@ -35,6 +35,9 @@
+ #include <stdlib.h>
+ #include <math.h>
+ #include "headers.h"
++double dynwave_manholeVolume(int i, double y);
++double dynwave_nodeVolume(int i, double y);
++
+ 
+ //-----------------------------------------------------------------------------
+ //  Constants
+@@ -437,6 +440,11 @@
+         Node[i].inflow = Node[i].newLatFlow;
+         Node[i].outflow = 0.0;
+ 
++        // --- extran3-lean stage 8: a junction's full volume includes its
++        //     manhole above the crown (see dynwave_manholeVolume)
++        if ( RouteModel == DW )
++            Node[i].fullVolume += dynwave_manholeVolume(i, Node[i].fullDepth);
++
+         // --- initialize node volume
+         Node[i].newVolume = 0.0;
+         if ( AllowPonding &&
+@@ -447,6 +455,8 @@
+                                 (Node[i].newDepth - Node[i].fullDepth) *
+                                 Node[i].pondedArea;
+         }
++        else if ( RouteModel == DW )
++            Node[i].newVolume = dynwave_nodeVolume(i, Node[i].newDepth);
+         else Node[i].newVolume = node_getVolume(i, Node[i].newDepth);
+     }
+ 

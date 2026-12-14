@@ -1,6 +1,6 @@
 ---
 name: extran3-lean
-version: 0.7.0
+version: 0.8.0
 date: 2026-12-13
 author: Robert Dickinson
 subject: EXTRAN III (SWMM Version III Extended Transport block), CDM listing dated 20-MAY-81
@@ -208,6 +208,25 @@ Continuity at 1 trial as released: 51 to 61 %; with storage 0.52 to 0.62 %.
 
 164 models, 8 vs 100 trials, some node's peak moves: >= 0.1 ft 63 (released) / 37 (storage); >= 1 ft 39 / 11; >= 5 ft 9 / 0. 8 vs 30 trials >= 1 ft: 30 / 10. Continuity at 8 trials: worse in 42, better in 5, same in 117; > 1 %: 49 / 53; > 5 %: 6 / 11. Worst: surcharge_bc_example -1.93 % released, 25.00 % storage; with MIN_SURFAREA 1 / 4 / 12.566 / 50 ft2: 0.65 / 6.76 / 25.00 / 48.57 % (released at 50 ft2: 7.56 %). massbal.c note: "Volume from MinSurfArea no longer included in initial & final storage". EXTRAN III storage trial continuity across 149 comparable decks: worse 21, better 25, same 103.
 
+## Stage 8: manhole volume in SWMM 5's mass balance (trial build)
+
+Cause of stage 7's continuity: SWMM 5.2.4 node_getVolume = fullVolume * d / fullDepth and a junction's fullVolume is 0 (except a type 1 pump inlet, link.c 1526), so water held by the stage 7 storage term was not in the stored-volume totals (massbal_getStorage sums Node.newVolume and Link.newVolume). `engine/swmm524_manhole.patch` (35 changed lines, dynwave.c and flowrout.c; includes the stage 7 term): dynwave_manholeVolume = MinSurfArea * (y - yCrown) for JUNCTION above its crown under SURCHARGE_METHOD EXTRAN; dynwave_nodeVolume = scaled base volume + manhole; fullVolume += manhole(fullDepth) at initNodes; newVolume = dynwave_nodeVolume in setNodeDepth (non-flooded) and initNodes. First attempt added to fullVolume without removing it from the scaled part: double count (surcharge_bc_example -28.14 %). Patch applied to the released source after swmm524_realpath.patch rebuilds the tested binary's source exactly. All 164 models: MIN_SURFAREA 12.566, SURCHARGE_METHOD EXTRAN.
+
+| 164 models | released | storage (stage 7) | storage + volume |
+|---|---|---|---|
+| continuity > 1 % (8 trials) | 49 | 53 | 44 |
+| continuity > 5 % | 6 | 11 | 5 |
+| mean abs continuity, % | 2.25 | 2.92 | 2.16 |
+| median abs continuity, % | 0.40 | 0.40 | 0.36 |
+| peak moves >= 1 ft, 8 to 100 trials | 39 | 11 | 11 |
+| peak moves >= 5 ft | 9 | 0 | 0 |
+
+Storage + volume vs released, continuity: better 22, worse 14 (largest +0.35 points), same 128. surcharge_bc_example -1.93 to -0.63 %; STEEP_drop_example_4 0.50 to -0.08 %. Peaks: identical to storage-only in all 164.
+
+Two programs (`engine/stage8_cross.tsv`), mean largest junction peak-depth difference over 164 decks / decks within 1 ft / over 5 ft: EXTRAN III bugs fixed vs SWMM 5 released 3.56 / 103 / 29; EXTRAN III storage vs SWMM 5 released 2.37 / 112 / 20; EXTRAN III bugs fixed vs SWMM 5 storage+volume 2.84 / 108 / 25; both with storage 1.36 / 132 / 14.
+
+Not covered: other MIN_SURFAREA values; SLOT method, storage units, ponded nodes; free-surface junction MinSurfArea still not counted as volume (as released); water quality; 1729 corpus; OpenSWMM 6.
+
 ## The workbench's ten defects in Lean
 
 Confirmed: 1 (`trap_printed_ge_fixed`), 3 (`rect_printed_ge_8_true`), 4 (`head86_as_printed`),
@@ -257,6 +276,7 @@ Fortran says rests on reading the two side by side. Bob is responsible for what 
 
 ## Changes
 
+- `0.8.0 (2026-12-14)`: stage 8: SWMM 5 junctions hold no volume, so the manhole water went uncounted; swmm524_manhole.patch counts it. Continuity better than released (over 1 %: 44 vs 49 models); pass dependence 39 to 11; the two programs with storage agree to 1.36 ft mean (3.56 without).
 - `0.7.0 (2026-12-14)`: stage 7: the storage term put into SWMM 5.2.4 (trial build); EXAM59 settles at 52.11 to 52.13 ft at every step and trial limit from 8 up; pass dependence across 164 models 39 to 11; continuity worse in 42 models.
 - `0.6.0 (2026-12-13)`: stage 6: neither program converges in the time step on EXAM59; trial engine with a 12.566-ft2 manhole at surcharged junctions converges in step and passes (52.03 to 52.14 ft) and cuts pass dependence from 28 decks to 6; storage theorems in `Iteration.lean` (173 theorems).
 - `0.5.0 (2026-12-13)`: stage 5: X3-19 traced to the Jacobi surcharge pass (raised to High); EXAM59 and EXAM57 against ITMAX; EPA SWMM 5.2.4 shown to share it (MAX_TRIALS, ROUTING_STEP, 164 models); EXAM59 steady depths by hand; `Iteration.lean` (171 theorems).

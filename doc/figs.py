@@ -280,3 +280,29 @@ if 'swmm_grid59' in S:
     ax[0].set_ylabel('EXAM59, largest depth at 10001, ft'); ax[0].set_ylim(0, 190)
     fig.tight_layout(); fig.savefig('doc/figs/stage7.png'); plt.close(fig)
     print('stage 7 figure')
+
+# ---------------- stage 8: manhole volume counted ----------------
+S = json.load(open('engine/summary.json'))
+if 'swmm_volume' in S:
+    V = S['swmm_volume']
+    fig, ax = plt.subplots(1, 2, figsize=(10.0, 3.6))
+    labs = ['as released', 'storage only\n(stage 7)', 'storage and\nmanhole volume']
+    keys = ['stock', 'storage', 'both']
+    x = range(3)
+    ax[0].bar([i - .2 for i in x], [V[k]['cont_gt1'] for k in keys], width=.38, color=[RED, AMBER, GREEN], label='continuity error over 1 %')
+    ax[0].bar([i + .2 for i in x], [V[k]['ge1'] for k in keys], width=.38, color=[RED, AMBER, GREEN], alpha=.45, hatch='//', label='peak moves 1 ft or more, 8 to 100 trials')
+    for i, k in enumerate(keys):
+        ax[0].text(i - .2, V[k]['cont_gt1'] + 1, str(V[k]['cont_gt1']), ha='center', fontsize=8)
+        ax[0].text(i + .2, V[k]['ge1'] + 1, str(V[k]['ge1']), ha='center', fontsize=8)
+    ax[0].set_xticks(list(x)); ax[0].set_xticklabels(labs, fontsize=8); ax[0].set_ylabel('SWMM 5.2.4 models of 164')
+    ax[0].legend(frameon=False, fontsize=7.5, loc='upper right'); ax[0].set_ylim(0, 70)
+    C = V['cross']
+    pk = [('fixed_vs_stock', 'EXTRAN III bugs fixed\nvs SWMM 5 as released'), ('storage_vs_stock', 'EXTRAN III storage\nvs SWMM 5 as released'),
+          ('fixed_vs_swmmstorage', 'EXTRAN III bugs fixed\nvs SWMM 5 storage'), ('storage_vs_swmmstorage', 'both with storage')]
+    y = [C[k]['mean'] for k, _ in pk]
+    ax[1].barh(range(4), y, color=['#8a94a6', '#8a94a6', '#8a94a6', GREEN], height=.6)
+    for i, (k, _) in enumerate(pk): ax[1].text(y[i] + .05, i, f"{y[i]:.2f} ft; {C[k]['le1']} within 1 ft", va='center', fontsize=8)
+    ax[1].set_yticks(range(4)); ax[1].set_yticklabels([n for _, n in pk], fontsize=7.5); ax[1].set_xlim(0, 5.6)
+    ax[1].set_xlabel('mean over 164 decks of the largest peak-depth\ndifference between the two programs, ft')
+    fig.tight_layout(); fig.savefig('doc/figs/stage8.png'); plt.close(fig)
+    print('stage 8 figure')

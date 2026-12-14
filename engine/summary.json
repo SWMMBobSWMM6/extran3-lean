@@ -2664,5 +2664,57 @@
    "depth": 52.13,
    "cont": 0.223
   }
- ]
+ ],
+ "swmm_volume": {
+  "stock": {
+   "ge1": 39,
+   "ge5": 9,
+   "cont_gt1": 49,
+   "cont_gt5": 6,
+   "cont_mean": 2.25,
+   "cont_median": 0.4
+  },
+  "storage": {
+   "ge1": 11,
+   "ge5": 0,
+   "cont_gt1": 53,
+   "cont_gt5": 11,
+   "cont_mean": 2.92,
+   "cont_median": 0.4
+  },
+  "both": {
+   "ge1": 11,
+   "ge5": 0,
+   "cont_gt1": 44,
+   "cont_gt5": 5,
+   "cont_mean": 2.16,
+   "cont_median": 0.36
+  },
+  "cont_worse": 14,
+  "cont_better": 22,
+  "cont_same": 128,
+  "worst_worse": 0.35,
+  "cross": {
+   "fixed_vs_stock": {
+    "mean": 3.56,
+    "le1": 103,
+    "gt5": 29
+   },
+   "storage_vs_stock": {
+    "mean": 2.37,
+    "le1": 112,
+    "gt5": 20
+   },
+   "storage_vs_swmmstorage": {
+    "mean": 1.36,
+    "le1": 132,
+    "gt5": 14
+   },
+   "fixed_vs_swmmstorage": {
+    "mean": 2.84,
+    "le1": 108,
+    "gt5": 25
+   }
+  }
+ }
 }

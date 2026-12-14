@@ -172,3 +172,23 @@ if os.path.exists('engine/stage7_swmm_storage_trials.tsv'):
     S['swmm_grid59'] = [{'engine': r['engine'], 'step': r['step_s'], 'trials': r['trials'], 'depth': g(r['depth']), 'cont': g(r['continuity_pct'])} for r in G if r['node'] == '10001']
     json.dump(clean(S), open('engine/summary.json', 'w'), indent=1, allow_nan=False)
     print('stage 7:', S['swmm_storage'])
+
+# ---- stage 8: manhole volume in SWMM 5's mass balance (engine/stage8_*.tsv) ----
+if os.path.exists('engine/stage8_swmm_volume_trials.tsv'):
+    S = json.load(open('engine/summary.json'))
+    def tst(p):
+        T = rd(p); mv = [g(r['maxmove8_100']) for r in T if ok(g(r['maxmove8_100']))]
+        c8 = sorted(abs(g(r['cont8'])) for r in T if ok(g(r['cont8'])))
+        return {'ge1': sum(abs(m) >= 1 for m in mv), 'ge5': sum(abs(m) >= 5 for m in mv), 'cont_gt1': sum(x > 1 for x in c8), 'cont_gt5': sum(x > 5 for x in c8),
+                'cont_mean': round(sum(c8) / len(c8), 2), 'cont_median': round(c8[len(c8) // 2], 2)}
+    A = {r['model']: r for r in rd('engine/stage5_swmm_trials.tsv')}; B = {r['model']: r for r in rd('engine/stage8_swmm_volume_trials.tsv')}
+    dd = [abs(g(B[m]['cont8'])) - abs(g(A[m]['cont8'])) for m in A if ok(g(A[m]['cont8'])) and ok(g(B[m]['cont8']))]
+    X = rd('engine/stage8_cross.tsv')
+    def cs(k):
+        v = [g(r[k]) for r in X if ok(g(r[k]))]
+        return {'mean': round(sum(v) / len(v), 2), 'le1': sum(x <= 1 for x in v), 'gt5': sum(x > 5 for x in v)}
+    S['swmm_volume'] = {'stock': tst('engine/stage5_swmm_trials.tsv'), 'storage': tst('engine/stage7_swmm_storage_trials.tsv'), 'both': tst('engine/stage8_swmm_volume_trials.tsv'),
+                        'cont_worse': sum(d > .1 for d in dd), 'cont_better': sum(d < -.1 for d in dd), 'cont_same': sum(abs(d) <= .1 for d in dd), 'worst_worse': round(max(dd), 2),
+                        'cross': {k: cs(k) for k in ('fixed_vs_stock', 'storage_vs_stock', 'storage_vs_swmmstorage', 'fixed_vs_swmmstorage')}}
+    json.dump(clean(S), open('engine/summary.json', 'w'), indent=1, allow_nan=False)
+    print('stage 8:', S['swmm_volume'])
