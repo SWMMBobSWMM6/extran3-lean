@@ -265,3 +265,18 @@ if 'grid59' in S:
     ax[1].text(0.012, 60, f"moves a foot or more:\n{P['pass_nostorage']['ge1']} decks without storage\n{P['pass_storage']['ge1']} with it", fontsize=8)
     fig.tight_layout(); fig.savefig('doc/figs/stage6.png'); plt.close(fig)
     print('stage 6 figure')
+
+# ---------------- stage 7: the storage trial in SWMM 5.2.4 ----------------
+S = json.load(open('engine/summary.json'))
+if 'swmm_grid59' in S:
+    fig, ax = plt.subplots(1, 2, figsize=(10.0, 3.6), sharey=True)
+    sty = {'2.5': '-', '1.25': '--', '0.625': '-.', '0.5': ':'}
+    for k, (eng, col, ttl) in enumerate((('stock', RED, 'EPA SWMM 5.2.4 as released'), ('storage', GREEN, 'with a 12.566-ft2 manhole when surcharged'))):
+        for st in ('2.5', '1.25', '0.625', '0.5'):
+            pts = [(int(e['trials']), e['depth']) for e in S['swmm_grid59'] if e['engine'] == eng and e['step'] == st]
+            ax[k].plot([p[0] for p in pts], [p[1] for p in pts], 'o' + sty[st], color=col, ms=4, lw=1.4, label=f'ROUTING_STEP {st} s')
+        ax[k].axhline(52.13, color=GREY, lw=1, ls='-.'); ax[k].text(1.1, 56, 'steady by hand, 52.13 ft', fontsize=7.5, color=GREY)
+        ax[k].set_xscale('log'); ax[k].set_xlabel('MAX_TRIALS'); ax[k].set_title(ttl, fontsize=9); ax[k].legend(frameon=False, fontsize=7, loc='upper left')
+    ax[0].set_ylabel('EXAM59, largest depth at 10001, ft'); ax[0].set_ylim(0, 190)
+    fig.tight_layout(); fig.savefig('doc/figs/stage7.png'); plt.close(fig)
+    print('stage 7 figure')

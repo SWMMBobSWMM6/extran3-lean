@@ -155,3 +155,20 @@ if os.path.exists('engine/stage6_storage.tsv'):
     S['grid59'] = [dict(r) for r in rd('engine/stage6_exam59_grid.tsv')]
     json.dump(clean(S), open('engine/summary.json', 'w'), indent=1, allow_nan=False)
     print('stage 6:', {k: v for k, v in S['storage'].items() if k not in ('vs_fixed', 'nr_vs_fixed')}); print(S['storage']['vs_fixed']); print(S['storage']['nr_vs_fixed'])
+
+# ---- stage 7: the storage trial in EPA SWMM 5.2.4 (engine/stage7_*.tsv) ----
+if os.path.exists('engine/stage7_swmm_storage_trials.tsv'):
+    S = json.load(open('engine/summary.json'))
+    def tstats(p):
+        T = rd(p); mv = [g(r['maxmove8_100']) for r in T if ok(g(r['maxmove8_100']))]
+        c8 = [abs(g(r['cont8'])) for r in T if ok(g(r['cont8']))]
+        return {'models': len(mv), 'ge01': sum(abs(m) >= .1 for m in mv), 'ge1': sum(abs(m) >= 1 for m in mv), 'ge5': sum(abs(m) >= 5 for m in mv),
+                'ge1_30': sum(g(r['maxmove8_30']) >= 1 for r in T if ok(g(r['maxmove8_30']))), 'cont_gt1': sum(x > 1 for x in c8), 'cont_gt5': sum(x > 5 for x in c8)}
+    A = {r['model']: r for r in rd('engine/stage5_swmm_trials.tsv')}; B = {r['model']: r for r in rd('engine/stage7_swmm_storage_trials.tsv')}
+    dd = [abs(g(B[m]['cont8'])) - abs(g(A[m]['cont8'])) for m in A if ok(g(A[m]['cont8'])) and ok(g(B[m]['cont8']))]
+    S['swmm_storage'] = {'stock': tstats('engine/stage5_swmm_trials.tsv'), 'storage': tstats('engine/stage7_swmm_storage_trials.tsv'),
+                         'cont_worse': sum(d > .1 for d in dd), 'cont_better': sum(d < -.1 for d in dd), 'cont_same': sum(abs(d) <= .1 for d in dd)}
+    G = rd('engine/stage7_exam59_swmm_grid.tsv')
+    S['swmm_grid59'] = [{'engine': r['engine'], 'step': r['step_s'], 'trials': r['trials'], 'depth': g(r['depth']), 'cont': g(r['continuity_pct'])} for r in G if r['node'] == '10001']
+    json.dump(clean(S), open('engine/summary.json', 'w'), indent=1, allow_nan=False)
+    print('stage 7:', S['swmm_storage'])

@@ -1,0 +1,15 @@
+--- a/src/solver/dynwave.c
++++ b/src/solver/dynwave.c
+@@ -729,6 +729,12 @@
+                       Xnode[i].sumdqdh) * exp(-15.0 * f);
+         }
+ 
++        // --- trial (extran3-lean stage 7): a surcharged node keeps a surface
++        //     area of MinSurfArea, so its continuity reads
++        //     MinSurfArea * (yNew - yOld) / dt = dQ
++        denom += MinSurfArea / dt;
++        dQ -= MinSurfArea * (yLast - yOld) / dt;
++
+         // --- compute new estimate of node depth
+         if ( denom == 0.0 ) dy = 0.0;
+         else dy = corr * dQ / denom;

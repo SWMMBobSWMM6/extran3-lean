@@ -1,6 +1,6 @@
 ---
 name: extran3-lean
-version: 0.6.0
+version: 0.7.0
 date: 2026-12-13
 author: Robert Dickinson
 subject: EXTRAN III (SWMM Version III Extended Transport block), CDM listing dated 20-MAY-81
@@ -187,6 +187,27 @@ EXAM59 junction 10001, SURTOL 0.05, ft (`engine/stage6_exam59_grid.tsv`):
 
 164 decks, bugs fixed, own ITMAX and SURTOL, 12.566 ft2 against none: 39 closer to SWMM 5 (24 by 1 ft or more), 110 same, 15 further (5 by 1 ft or more, largest 3.40 ft); mean largest difference 3.56 to 2.37 ft; 112 decks within 1 ft at every junction. Peak moves >= 1 ft between ITMAX 8 and 100: 28 decks without storage, 6 with. Seven manual examples: largest move 1.39 ft (Ex 4, toward SWMM 5). Storage with the conduit reversal line removed: overflow in surcharge_example1_1 and surcharge_example3_1.
 
+## Stage 7: the storage term in EPA SWMM 5.2.4 (trial build)
+
+`engine/swmm524_storage.patch` (dynwave.c setNodeDepth, surcharged branch, before the Newton step): `denom += MinSurfArea / dt; dQ -= MinSurfArea * (yLast - yOld) / dt;`. Built as for stage 3 (gcc 13.3.0 -O2, with `swmm524_realpath.patch`).
+
+EXAM59 junction 10001, ft (`engine/stage7_exam59_swmm_grid.tsv`):
+
+| ROUTING_STEP, s | build | MAX_TRIALS 1 | 8 | 30 | 100 |
+|---|---|---|---|---|---|
+| 2.5 | as released | 17.02 | 52.44 | 70.20 | 100.77 |
+| 1.25 | as released | 9.72 | 72.04 | 115.68 | 142.03 |
+| 0.625 | as released | 14.82 | 112.04 | 157.71 | 182.00 |
+| 0.5 | as released | 15.83 | 125.24 | 168.22 | 182.00 |
+| 2.5 | storage | 50.99 | 52.11 | 52.11 | 52.11 |
+| 1.25 | storage | 52.06 | 52.13 | 52.13 | 52.13 |
+| 0.625 | storage | 52.12 | 52.13 | 52.13 | 52.13 |
+| 0.5 | storage | 52.12 | 52.13 | 52.13 | 52.13 |
+
+Continuity at 1 trial as released: 51 to 61 %; with storage 0.52 to 0.62 %.
+
+164 models, 8 vs 100 trials, some node's peak moves: >= 0.1 ft 63 (released) / 37 (storage); >= 1 ft 39 / 11; >= 5 ft 9 / 0. 8 vs 30 trials >= 1 ft: 30 / 10. Continuity at 8 trials: worse in 42, better in 5, same in 117; > 1 %: 49 / 53; > 5 %: 6 / 11. Worst: surcharge_bc_example -1.93 % released, 25.00 % storage; with MIN_SURFAREA 1 / 4 / 12.566 / 50 ft2: 0.65 / 6.76 / 25.00 / 48.57 % (released at 50 ft2: 7.56 %). massbal.c note: "Volume from MinSurfArea no longer included in initial & final storage". EXTRAN III storage trial continuity across 149 comparable decks: worse 21, better 25, same 103.
+
 ## The workbench's ten defects in Lean
 
 Confirmed: 1 (`trap_printed_ge_fixed`), 3 (`rect_printed_ge_8_true`), 4 (`head86_as_printed`),
@@ -236,6 +257,7 @@ Fortran says rests on reading the two side by side. Bob is responsible for what 
 
 ## Changes
 
+- `0.7.0 (2026-12-14)`: stage 7: the storage term put into SWMM 5.2.4 (trial build); EXAM59 settles at 52.11 to 52.13 ft at every step and trial limit from 8 up; pass dependence across 164 models 39 to 11; continuity worse in 42 models.
 - `0.6.0 (2026-12-13)`: stage 6: neither program converges in the time step on EXAM59; trial engine with a 12.566-ft2 manhole at surcharged junctions converges in step and passes (52.03 to 52.14 ft) and cuts pass dependence from 28 decks to 6; storage theorems in `Iteration.lean` (173 theorems).
 - `0.5.0 (2026-12-13)`: stage 5: X3-19 traced to the Jacobi surcharge pass (raised to High); EXAM59 and EXAM57 against ITMAX; EPA SWMM 5.2.4 shown to share it (MAX_TRIALS, ROUTING_STEP, 164 models); EXAM59 steady depths by hand; `Iteration.lean` (171 theorems).
 - `0.4.0 (2026-12-13)`: stage 4: each fix by itself against SWMM 5; seven forms of the reversal rule (none beats removal; SWMM 5's dwflow.c line quoted); X3-19 (SURTOL) and X3-20 (HEAD adverse-flow share) added; EXAM10, EXAM17, EXAM33 traced to SWMM 5 dead ends, SWMM4_EXAM59 to SURTOL; HEAD case logic and rule forms in Lean (168 theorems).
