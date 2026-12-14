@@ -1,0 +1,21 @@
+model	stock_quality_cont	patched_quality_cont
+./EPA/Clocktime_Pump_Rules.inp	-2.745	-2.745
+./EPA/PID extran_master_swmm34_example_SW5.inp	2.913	2.980
+./EPA/master_extran_with_storage.inp	0.000	0.000
+./Hydrology/9388021-BOD5.inp	-3.066	-3.077
+./NCIMM_Training/Session_4_50_Examples/Session15_runoff47_sw5.inp	2.242 3.709 1.512	4.806 4.425 6.546
+./NCIMM_Training/Session_4_50_Examples/Session40_PID extran_master_swmm34_example_SW5.inp	2.912	2.980
+./NCIMM_Training/Session_4_50_Examples/Session43_Clocktime_Pump_Rules.inp	-2.745	-2.745
+./OWA_EXTRAN/emc_exam1.inp	1.066	1.066
+./OWA_EXTRAN/extran1_control_rules_wq.inp	9.323	9.474
+./SWMM5_NCIMM/2015_Simple_Yet_Interesting_Network_InfoSWMM_13.inp	0.133 34.598 -1.215	0.596 35.118 0.581
+./SWMM5_NCIMM/Pump_Cycling.inp	0.000	0.000
+./SWMM5_NCIMM/attenuation_10foot_example_SW5.inp	0.000	0.000
+./SWMM5_NCIMM/extran_master_swmm34_example_SW5.INP	-0.767	-0.774
+./Simon_EPA/Session14_usgs_mami_cumulative_rainfall.inp	-5.568 -5.577 -2.457	-5.605 -5.614 -2.511
+./Simon_EPA/Session15_runoff47_sw5.inp	2.242 3.709 1.512	4.806 4.425 6.546
+./Training/Exercise5_runoff47_sw5.inp	2.242 3.709 1.512	4.806 4.425 6.546
+./WQ/ERR_CYCLIC_TREATMENT.inp	-1.526 -0.866	-1.540 -0.878
+./WQ/Peter Klaver_WQ_Tracer.inp	-0.369 -0.110	-0.371 -0.110
+./WQ/PeterKlaver_WQ_Tracer.inp	-0.369 -0.110	-0.371 -0.110
+./WQ/wq_mass_extran1.inp	-2.222 -0.866	-2.228 -0.878

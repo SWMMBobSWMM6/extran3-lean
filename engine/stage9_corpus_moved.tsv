@@ -1,0 +1,319 @@
+model	node	released	patched	change	kind
+./OpenSWMM_Code_Review_2026/2-conceptual/CON-17-custom-ellipse-ignores-major-axis/CON-17_horiz-2x6.inp	J3	6.0	4.5	-1.500	other
+./OpenSWMM_Code_Review_2026/3-boundary/BND-07-culvert-inlet-control-adverse-slope/BND-07_reverse-positive.inp	J2	14.79	7.23	-7.560	other
+./OpenSWMM_Code_Review_2026/3-boundary/BND-07-culvert-inlet-control-adverse-slope/BND-07_positive.inp	J1	8.46	4.88	-3.580	other
+./OpenSWMM_Code_Review_2026/4-io/IO-16-link-properties-reset-by-section-order/IO-16_xsect-below-weirs.inp	J1	3.91	2.24	-1.670	other
+./OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_modulated.inp	J1	2.0	10.0	8.000	other
+./Hydraulics/small_Orifice.inp	Node	58.0	52.44	-5.560	other
+./XPSWMM/LYNCHTR.inp	204	8.18	14.8	6.620	other
+./XPSWMM/LYNCH.inp	204	8.18	14.8	6.620	other
+./EPA/small_pump_fm_model.inp	14	138.23	45.37	-92.860	force main
+./EPA/diversion_weir_network.inp	JCT-14	68.92	59.85	-9.070	other
+./Hydraulics/10000FootSurchargeDepth.inp	4	84905.08	14197.08	-70708.000	other
+./EPA/Small_Pump_FM.inp	Junction1	111.8	63.44	-48.360	force main
+./AD_SSF/ForceMains.inp	Jun-2	15.11	11.38	-3.730	force main
+./EPA/EXAM80A_SW5.inp	1	27.7	22.4	-5.300	other
+./OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp	8	767.1	160.37	-606.730	force main
+./XPSWMM/CHUTEN.inp	201	100.38	102.46	2.080	other
+./XPSWMM/NEWT150.inp	216	30.93	32.8	1.870	other
+./EPA/air_release_valve.inp	40	1005.0	251.6	-753.400	force main
+./SWMM5_NCIMM/HIGH_BC_CRITICAL_UPSTREAM_DOWNSTREAM_EXAMPLE_SW5.INP	mid9	40.0	35.5	-4.500	other
+./NCIMM_Training/Session_4_50_Examples/Session67_EPANET_SWMM Hazen Williams comparison.inp	8	769.86	160.64	-609.220	force main
+./SWMM5_NCIMM/offset_CRITICAL_UPSTREAM_DOWNSTREAM_EXAMPLE_4b_SW5.INP	Inflow	9.67	6.69	-2.980	other
+./SWMM5_NCIMM/CRITICAL_DOWNSTREAM_EXAMPLE_SW5.INP	mid8	7.03	5.54	-1.490	other
+./OWA_ROUTING/test3.inp	1	16.67	15.56	-1.110	other
+./SWMM5_NCIMM/CRITICAL_DOWNSTREAM_EXAMPLE.inp	mid3	10.0	8.25	-1.750	other
+./NCIMM_Training/Session_4_50_Examples/Session42_uphill_example_1.inp	mid8	8.34	7.19	-1.150	other
+./Simon_EPA/Session42_uphill_example_1.inp	mid8	8.34	7.19	-1.150	other
+./Hydraulics/5000_Links_linear_links.inp	20	3.8	1.88	-1.920	other
+./NCIMM_ROUTING/Session11_small_pump_fm_model.inp	14	138.23	45.37	-92.860	force main
+./NCIMM_Training/Session_4_50_Examples/Session11_small_pump_fm_model.inp	14	138.23	45.37	-92.860	force main
+./Hydraulics/airBreak_model.inp	N1	15.98	7.12	-8.860	force main
+./Hydraulics/extran1_arch.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_triangular.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_modified_baskethandle.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_modified_baskethandle.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_power.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_egg.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_rect_closed.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_gothic.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_catenary.inp	15009	13.5	10.62	-2.880	other
+./OWA_EXTRAN/extran3_dummy_links.inp	82309	9.73	5.41	-4.320	other
+./OWA_EXTRAN/exam1_negative_flow_examples.inp	82309	11.55	10.04	-1.510	other
+./Hydraulics/extran1_triangular.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_power.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_semi_circular.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_baskethandle.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_parabolic.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_horseshoe.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_semi_elliptical.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_custom.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/vsp_pump_si_units.inp	FIT1	25.1	14.99	-10.110	force main
+./Hydraulics/HIGH_BC_CRITICAL_UPSTREAM_DOWNSTREAM_EXAMPLE_SW5.inp	mid9	40.0	35.97	-4.030	other
+./Hydraulics/extran1_irregular.inp	82309	42.7	34.56	-8.140	other
+./EPA/extran1_irregular.inp	82309	42.7	34.56	-8.140	other
+./Hydraulics/extran1_rect_triangular.inp	15009	13.5	10.6	-2.900	other
+./Pumps/extran6_type2_negative_inverts.inp	80608	16.7	15.66	-1.040	other
+./SWMM5_NCIMM/EXAM60_SW5.INP	1	132.02	84.43	-47.590	deep junction
+./OWA_EXTRAN/EXAM2_with_numerical_problem_SW5.inp	81309	12.5	9.14	-3.360	other
+./EPA/looped_example_1.inp	side2	9.65	6.75	-2.900	other
+./XPSWMM/59th_100i.inp	695	853.29	687.51	-165.780	other
+./NCIMM_Training/Session_4_50_Examples/Session53_looped_example_1.inp	side3	7.77	6.49	-1.280	other
+./EPA/extran1_dual_drainage.inp	JCT-16	0.63	1.78	1.150	other
+./Hydraulics/model_pump_setting.inp	J2	15.0	11.53	-3.470	other
+./NCIMM_Training/Session_4_50_Examples/Session50_model_pump_setting.inp	J2	15.0	9.86	-5.140	other
+./XPSWMM/TR23SAVG.inp	H6-100	173.54	47.15	-126.390	other
+./EPA/looped_fm.inp	52	68.89	9.69	-59.200	force main
+./Training/Exercise2_looped_fm.inp	52	40.79	17.38	-23.410	force main
+./Simon_EPA/Session52_looped_fm.inp	52	40.79	17.38	-23.410	force main
+./Hydraulics/InfoSewer_ICM.inp	16	37.25	10.98	-26.270	force main
+./Hydrology/RUNOFF39_SW5.inp	6040	20.0	1.99	-18.010	other
+./Training/Exercise6_InfoSewer_ICM.inp	44	21.97	12.54	-9.430	force main
+./XPSWMM/031000_v6.inp	32	0.05	576.25	576.200	other
+./WQ/PeterKlaver_WQ_Tracer.inp	1014	10.0	8.82	-1.180	other
+./EPA/3SecondPulse_EXAMPLE_SW5.inp	Inflow	10.0	6.24	-3.760	other
+./XPSWMM/XPTEST1.inp	403	1220.5	1243.0	22.500	other
+./XPSWMM/TEH1NEW.inp	1513	761.23	763.73	2.500	other
+./Hydraulics/pump_exam.inp	SFT24108000	201.0	103.96	-97.040	force main
+./EPA/High_Low_Flow.inp	81009E	0.0	8.8	8.800	other
+./EPA/Master_Extran_RTC.inp	80408E	23.4	11.0	-12.400	other
+./AD_SSF/Siphon.inp	MH-C6	6.96	5.87	-1.090	other
+./EPA/double_fm.inp	JC48	119.0	59.35	-59.650	force main
+./XPSWMM/CTIA_EXI.inp	pond	39.4	0.0	-39.400	other
+./XPSWMM/RAW3.inp	5404	1248.39	1241.23	-7.160	other
+./Hydraulics/5_H&H_Elements.inp	J028	4.96	1.97	-2.990	other
+./EPA/5_H&H_Elements (2).inp	J028	4.96	1.97	-2.990	other
+./EPA/5_H&H_Elements(2).inp	J028	4.96	1.97	-2.990	other
+./Hydrology/27_Nodes_5_Subs.inp	J015	6.94	4.4	-2.540	other
+./Training/Exercise0_5_H&H_Elements.inp	J028	4.96	1.97	-2.990	other
+./Simon_EPA/Session20_5_H&H_Elements.inp	J028	4.96	1.97	-2.990	other
+./OWA_USER/user1_slot.inp	03y44S	3.21	1.72	-1.490	other
+./OWA_USER/user1_8threads.inp	03y44S	3.21	1.72	-1.490	other
+./Viewer-Demo-Results/user1.inp	03y44S	3.21	1.72	-1.490	other
+./OWA_USER/user1_semi_circular.inp	01y33	4.11	2.94	-1.170	other
+./OWA_USER/user1_egg_trunk.inp	02y47N	5.53	3.03	-2.500	other
+./OWA_USER/user1_horiz_ellipse_varied.inp	01y33	4.11	2.94	-1.170	other
+./OWA_USER/user1_rect_closed_varied.inp	01y33	4.11	2.94	-1.170	other
+./OWA_USER/user1_vert_ellipse.inp	02y46	3.82	1.29	-2.530	other
+./OWA_USER/user1_filled_circular.inp	02y47N	4.93	0.84	-4.090	other
+./OWA_USER/user1_all_open_shapes.inp	01y33	4.11	2.94	-1.170	other
+./OWA_USER/user1_modbaskethandle.inp	01y33	4.11	2.94	-1.170	other
+./OWA_USER/user1_force_main_dw.inp	05y39	3.58	2.39	-1.190	force main
+./OWA_USER/user1_power.inp	01y33	4.11	2.94	-1.170	other
+./OWA_USER/user1_horseshoe.inp	01y33	4.11	2.94	-1.170	other
+./OWA_USER/user1_triangular.inp	01y33	4.1	2.93	-1.170	other
+./OWA_USER/user1_custom_shape.inp	04y36	3.83	2.23	-1.600	other
+./Hydraulics/Mater_Extran_Vnotch.inp	82308D	9.21	4.74	-4.470	other
+./EPA/pump_speed_ratio.inp	82308D	8.66	4.74	-3.920	other
+./EPA/Cycling_pumps.inp	80408	41.37	31.41	-9.960	other
+./EPA/master_extran_with_storage.inp	82309A	29.34	16.37	-12.970	other
+./NCIMM_Training/Session_4_50_Examples/Session61_Cycling_pumps.inp	80408	41.37	31.41	-9.960	other
+./Hydrology/9_Subs.inp	4743	20.0	10.01	-9.990	other
+./EPA/Duty_Point_Pump.inp	82309a	30.35	23.2	-7.150	other
+./EPA/Clocktime_Pump_Rules.inp	82308D	20.2	12.2	-8.000	other
+./XPSWMM/TG88N10.inp	65.05E	36.45	46.44	9.990	other
+./XPSWMM/TG91N10.inp	635	44.18	38.85	-5.330	other
+./NCIMM_Training/Session_4_50_Examples/Session43_Clocktime_Pump_Rules.inp	82308D	20.2	12.2	-8.000	other
+./SWMM5_NCIMM/extran_pid_master.INP	82309	34.82	32.55	-2.270	other
+./EPA/4687079-extran_pid_3_master.inp	82309a	30.36	23.2	-7.160	other
+./XPSWMM/TGAB88.inp	65.05E	46.44	36.45	-9.990	other
+./SWMM5_NCIMM/extran_master_swmm34_example_SW5.INP	82309a	30.91	20.46	-10.450	other
+./XPSWMM/TG4-51_N.inp	635	44.18	37.49	-6.690	other
+./SWMM5_NCIMM/vsp_master_4.inp	82309a	30.37	23.2	-7.170	other
+./Hydraulics/InflowOrificeRule.inp	82309a	25.33	23.45	-1.880	other
+./SWMM5_NCIMM/weir_rtc.inp	82309b	42.7	18.92	-23.780	other
+./Training/Exercise1_InflowOrificeRule.inp	82309a	25.33	23.45	-1.880	other
+./EPA/linear_vsp_pump.inp	82309a	30.35	23.2	-7.150	other
+./EPA/transect_example.inp	82308d	8.6	2.22	-6.380	other
+./EPA/Master_Extran_Orifice_Control.inp	82309a	30.35	23.2	-7.150	other
+./SWMM5_NCIMM/vsp_master.inp	82309	21.96	26.45	4.490	other
+./SWMM5_NCIMM/65_Nodes.inp	AY-5	311.13	101.51	-209.620	force main
+./EPA/PID extran_master_swmm34_example_SW5.inp	82309a	34.66	21.92	-12.740	other
+./NCIMM_Training/Session_4_50_Examples/Session40_PID extran_master_swmm34_example_SW5.inp	82309a	34.66	21.92	-12.740	other
+./SWMM5_NCIMM/skeleton.inp	070-033	2.27	1.21	-1.060	other
+./SWMM5_NCIMM/190_H_Elements.inp	14-19530	8.18	7.05	-1.130	other
+./EPA/manifold_pumps.inp	18	362.39	194.2	-168.190	force main
+./EPA/HRSDtest_cim_7.inp	1	123.87	122.8	-1.070	force main
+./XPSWMM/LONGDA2.inp	5340	78.25	82.0	3.750	other
+./SWMM5_NCIMM/pitfalls.inp	JCT-312	103.86	8.0	-95.860	force main
+./Hydraulics/Flat_FM_SeaLevel.inp	JCT-31A1	146.96	26.39	-120.570	force main
+./SWMM5_NCIMM/si_nippean.inp	PN_060	999.99	50.01	-949.980	other
+./NCIMM_ROUTING/FM_OFFSET_ISSUE.inp	N122	168.65	61.52	-107.130	force main
+./XPSWMM/TPR1_60E.inp	BODE3	11.99	3.53	-8.460	other
+./SWMM5_NCIMM/200_Nodes.inp	STAN40	85.3	10.21	-75.090	force main
+./SWMM5_NCIMM/174_Nodes.inp	7304029	6.03	3.42	-2.610	other
+./Hydraulics/sea_level_pump_model_290_H_Elements.inp	JCT-31A1	146.96	26.39	-120.570	force main
+./SWMM5_NCIMM/121005 - Eastern and Western Forcemains.inp	RM-A78-01	54.35	29.77	-24.580	force main
+./Semi_Real_Models/408_H&H_Elements(1).inp	03-119.1	7.45	5.33	-2.120	other
+./SWMM5_NCIMM/180_Nodes.inp	JCT-30	8.59	5.03	-3.560	other
+./OWA_USER/user3_force_main_hw.inp	SCANOUT1	5.95	2.54	-3.410	other
+./EPA/380_nodes.inp	NL_618	600.91	357.73	-243.180	force main
+./Semi_Real_Models/Fixed_NEID3_ExistingB&M(1).inp	S024490	16.03	8.37	-7.660	other
+./Semi_Real_Models/559_H&H_Elements(2).inp	12224506	3.62	2.01	-1.610	other
+./SWMM5_NCIMM/swsflooding.inp	6868	101.31	1.82	-99.490	force main
+./Semi_Real_Models/1561_H&H_Elements (2).inp	JCT-26	102.89	51.97	-50.920	force main
+./Hydraulics/froude_keep.inp	LS#8	35.26	7.09	-28.170	other
+./Hydraulics/221_H&H_SI_Units_Elements.inp	R014414	4.87	2.89	-1.980	other
+./OpenSWMM_Code_Review_2026/3-boundary/BND-07-culvert-inlet-control-adverse-slope/BND-07_reverse-adverse.inp	J2	7.85	4.88	-2.970	other
+./OpenSWMM_Code_Review_2026/1-numerical/NUM-06-mitered-culvert-slope-correction/NUM-06_mitered.inp	J1	13.32	6.64	-6.680	other
+./OpenSWMM_Code_Review_2026/3-boundary/BND-07-culvert-inlet-control-adverse-slope/BND-07_adverse.inp	J1	14.79	7.23	-7.560	other
+./OpenSWMM_Code_Review_2026/1-numerical/NUM-09-outlet-only-junction-depth-frozen/NUM-09_outlet-junction.inp	J1	2.39	4.0	1.610	other
+./OpenSWMM_Code_Review_2026/4-io/IO-16-link-properties-reset-by-section-order/IO-16_losses-first.inp	J1	10.0	4.29	-5.710	other
+./OpenSWMM_Code_Review_2026/2-conceptual/CON-01-surcharged-storage-volume-pinned/CON-01_closed-tank-fill.inp	S1	10.03	15.0	4.970	other
+./OpenSWMM_Code_Review_2026/4-io/IO-34-rule-settings-unbounded/IO-34_pump-minus-one.inp	J1	2.0	4.0	2.000	other
+./OpenSWMM_Code_Review_2026/4-io/IO-09-outfall-gate-and-routeto/IO-09_gate-routeto.inp	J1	10.0	4.29	-5.710	other
+./EPA/small_Orifice.inp	Node	58.0	52.44	-5.560	other
+./OWA_ROUTING/routing_combo_all_links.inp	J3	4.39	1.87	-2.520	other
+./Hydraulics/small_pump_fm_model.inp	14	138.23	45.37	-92.860	force main
+./Hydraulics/diversion_weir_network.inp	JCT-14	68.92	59.85	-9.070	other
+./EPA/10000FootSurchargeDepth.inp	4	84905.08	14197.08	-70708.000	other
+./Hydraulics/Small_Pump_FM.inp	Junction1	111.8	63.44	-48.360	force main
+./SWMM5_NCIMM/Small_Pump_FM.inp	Junction1	111.8	63.44	-48.360	force main
+./SWMM5_NCIMM/Boone_Trace.inp	JCT-12	278.52	115.67	-162.850	force main
+./Hydraulics/EXAM80A_SW5.inp	1	27.7	22.4	-5.300	other
+./SWMM5_NCIMM/EPANET_SWMM Hazen Williams comparison.inp	8	767.1	160.37	-606.730	force main
+./XPSWMM/CHUTE.inp	204	100.15	102.0	1.850	other
+./Hydraulics/air_release_valve.inp	40	1005.0	251.6	-753.400	force main
+./Training/Exercise7_EPANET_SWMM Hazen Williams comparison.inp	8	769.86	160.64	-609.220	force main
+./Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp	8	769.86	160.64	-609.220	force main
+./SWMM5_NCIMM/uphill_example_1.inp	mid8	8.34	7.19	-1.150	other
+./SWMM5_NCIMM/STEEP_drop_example_2_SW5.INP	mid2	12.69	4.95	-7.740	other
+./Training/Exercise2_uphill_example_1.inp	mid8	8.34	7.19	-1.150	other
+./EPA/5000_Links_linear_links.inp	20	3.8	1.88	-1.920	other
+./Training/Exercise1_small_pump_fm_model.inp	14	138.23	45.37	-92.860	force main
+./Simon_EPA/Session81_small_pump_fm_model.inp	14	138.23	45.37	-92.860	force main
+./EPA/airBreak_model.inp	N1	15.98	7.12	-8.860	force main
+./EPA/extran1_arch.inp	15009	13.5	10.62	-2.880	other
+./OWA_EXTRAN/extran1_circular.inp	82309	31.34	26.42	-4.920	other
+./EPA/extran1_rect_open.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_semi_circular.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_baskethandle.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_parabolic.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_horseshoe.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_semi_elliptical.inp	15009	13.5	10.62	-2.880	other
+./SWMM5_NCIMM/HW_ForceMain_Calculation.inp	14	400.0	92.74	-307.260	force main
+./SWMM5_NCIMM/FORCE_MAIN_REYNOLDS.inp	6	192.71	166.27	-26.440	deep junction
+./Hydraulics/extran1_rect_open.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_catenary.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_egg.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_rect_closed.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_gothic.inp	15009	13.5	10.62	-2.880	other
+./Hydraulics/extran1_custom.inp	15009	13.5	10.62	-2.880	other
+./EPA/vsp_pump_si_units.inp	FIT1	25.1	14.99	-10.110	force main
+./EPA/HIGH_BC_CRITICAL_UPSTREAM_DOWNSTREAM_EXAMPLE_SW5.inp	mid9	40.0	35.97	-4.030	other
+./Hydraulics/extran1_rect_round.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_rect_round.inp	15009	13.5	10.62	-2.880	other
+./EPA/extran1_rect_triangular.inp	15009	13.5	10.6	-2.900	other
+./OWA_EXTRAN/extran7_type3_high_pump_rate.inp	81309	12.5	3.44	-9.060	other
+./OWA_EXTRAN/EXAM60_SW5.INP	1	132.02	84.43	-47.590	deep junction
+./SWMM5_NCIMM/longFM.inp	N	10.0	5.65	-4.350	other
+./OWA_EXTRAN/extran3_RTC_Rule.inp	81309	12.5	10.0	-2.500	other
+./SWMM5_NCIMM/EXAM2_with_numerical_problem_SW5.inp	81309	12.5	9.14	-3.360	other
+./Hydraulics/looped_example_1.inp	side2	9.65	6.75	-2.900	other
+./SWMM5_NCIMM/LOOPED_EXAMPLE_1_SW5.INP	side2	9.65	6.75	-2.900	other
+./XPSWMM/59th_10i.inp	695	853.29	687.51	-165.780	other
+./Training/Exercise3_looped_example_1.inp	side3	7.77	6.49	-1.280	other
+./Simon_EPA/Session53_looped_example_1.inp	side3	7.77	6.49	-1.280	other
+./Hydraulics/extran1_dual_drainage.inp	JCT-16	0.63	1.78	1.150	other
+./EPA/model_pump_setting.inp	J2	15.0	11.53	-3.470	other
+./Training/Exercise0_model_pump_setting.inp	J2	15.0	9.86	-5.140	other
+./Simon_EPA/Session50_model_pump_setting.inp	J2	15.0	9.86	-5.140	other
+./XPSWMM/TR23SNEX.inp	H6-100	173.54	47.15	-126.390	other
+./XPSWMM/TR23SAVG_v2.04.inp	H6-100	173.54	47.15	-126.390	other
+./SWMM5_NCIMM/Other_Loss_Network.inp	Node_1	14.3	5.08	-9.220	other
+./Hydraulics/looped_fm.inp	52	68.89	9.69	-59.200	force main
+./XPSWMM/HEC-Conversion-4-complete nex x sections.inp	Node8	0.0	70.4	70.400	other
+./NCIMM_Training/Session_4_50_Examples/Session52_looped_fm.inp	52	40.79	17.38	-23.410	force main
+./XPSWMM/piper.inp	F03W0125	356.8	342.28	-14.520	other
+./EPA/InfoSewer_ICM.inp	16	37.25	10.98	-26.270	force main
+./NCIMM_Training/Session_4_50_Examples/Session66_InfoSewer_ICM.inp	16	33.05	11.03	-22.020	force main
+./Simon_EPA/Session66_InfoSewer_ICM.inp	44	21.97	12.54	-9.430	force main
+./XPSWMM/031000.inp	32	0.05	576.25	576.200	other
+./WQ/Peter Klaver_WQ_Tracer.inp	1014	10.0	8.82	-1.180	other
+./SWMM5_NCIMM/54_H_Elements_No_Outfall_SI_Units.inp	JCT-12	4.25	2.08	-2.170	other
+./Hydraulics/3SecondPulse_EXAMPLE_SW5.inp	Inflow	10.0	6.24	-3.760	other
+./XPSWMM/XPTEST.inp	401B	1251.7	1242.58	-9.120	other
+./XPSWMM/TEH1.inp	1137	249.65	256.04	6.390	other
+./EPA/pump_exam.inp	SFT24108000	201.0	103.96	-97.040	force main
+./Hydraulics/High_Low_Flow.inp	81009E	0.0	8.8	8.800	other
+./Hydraulics/Master_Extran_RTC.inp	80408E	23.4	11.0	-12.400	other
+./SWMM5_NCIMM/Pump_Cycling.inp	80408	41.37	31.41	-9.960	other
+./Hydraulics/double_fm.inp	JC48	119.0	59.35	-59.650	force main
+./SWMM5_NCIMM/110_H_Elements.inp	PS-6	105.12	3.08	-102.040	force main
+./XPSWMM/WAL1_10.inp	1.14	5.18	3.49	-1.690	other
+./SWMM5_NCIMM/59_Nodes.inp	59	54.84	50.84	-4.000	force main
+./SWMM5_NCIMM/attenuation_10foot_example_SW5.inp	mid16b	9.84	2.28	-7.560	other
+./XPSWMM/10-exist1.inp	east1	848.35	850.74	2.390	other
+./SWMM5_NCIMM/future2050.inp	80608C	9.78	8.02	-1.760	other
+./XPSWMM/RAW3A.inp	5404	1248.39	1241.23	-7.160	other
+./XPSWMM/CASE10.inp	6S2049	370.21	382.76	12.550	other
+./EPA/5_H&H_Elements.inp	J028	4.96	1.97	-2.990	other
+./EPA/5_H&H_Elements (1).inp	J028	4.96	1.97	-2.990	other
+./EPA/5_H&H_Elements(1).inp	J028	4.96	1.97	-2.990	other
+./SWMM5_NCIMM/Hydraulic Model_LL.inp	J015	6.94	4.4	-2.540	other
+./NCIMM_Training/Session_4_50_Examples/Session20_5_H_H_Elements.inp	J028	4.96	1.97	-2.990	other
+./SWMM5_NCIMM/14_Pumps.inp	85	1006.03	11.42	-994.610	force main
+./OWA_USER/user1_2threads.inp	03y44S	3.21	1.72	-1.490	other
+./OWA_USER/user1.inp	03y44S	3.21	1.72	-1.490	other
+./Simon_EPA/Session1_user1.inp	03y44S	3.21	1.72	-1.490	other
+./OWA_USER/user1_average_report.inp	03y44S	3.21	1.72	-1.490	other
+./OWA_USER/user1_semi_elliptical.inp	03y44S	3.39	1.81	-1.580	other
+./OWA_USER/user1_rect_round.inp	01y33	4.11	2.94	-1.170	other
+./OWA_USER/user1_baskethandle.inp	03y44S	3.4	1.79	-1.610	other
+./OWA_USER/user1_rect_triangular.inp	01y33	4.1	2.93	-1.170	other
+./OWA_USER/user1_all_closed_shapes.inp	02y34	3.91	0.89	-3.020	other
+./OWA_USER/user1_force_main_hw.inp	05y39	3.62	2.39	-1.230	force main
+./OWA_USER/user1_gothic.inp	01y46	5.35	1.25	-4.100	other
+./OWA_USER/user1_catenary.inp	02y46	3.29	1.08	-2.210	other
+./OWA_USER/user1_parabolic.inp	01y33	4.11	2.94	-1.170	other
+./OWA_USER/user1_arch_varied.inp	02y46	6.15	1.97	-4.180	other
+./OWA_USER/user1_every_shape.inp	02y35	4.29	1.74	-2.550	other
+./EPA/Mater_Extran_Vnotch.inp	82308D	9.21	4.74	-4.470	other
+./Hydraulics/pump_speed_ratio.inp	82308D	8.66	4.74	-3.920	other
+./Hydraulics/Cycling_pumps.inp	80408	41.37	31.41	-9.960	other
+./Hydraulics/master_extran_with_storage.inp	82309A	29.34	16.37	-12.970	other
+./Training/Exercise1_Cycling_pumps.inp	80408	41.37	31.41	-9.960	other
+./Simon_EPA/Session61_Cycling_pumps.inp	80408	41.37	31.41	-9.960	other
+./SWMM5_NCIMM/pump4_rating_curve_comparison.INP	82309e	16.35	14.38	-1.970	other
+./SWMM5_NCIMM/3Pumps.inp	82309A	25.91	23.71	-2.200	other
+./SWMM5_NCIMM/New_RTCExample.inp	82309A	35.11	22.17	-12.940	other
+./Hydraulics/Clocktime_Pump_Rules.inp	82308D	26.87	12.55	-14.320	other
+./XPSWMM/TG91N20.inp	65.05E	36.45	46.44	9.990	other
+./XPSWMM/TG1N2.inp	G14.0	44.18	38.85	-5.330	other
+./Training/Exercise3_Clocktime_Pump_Rules.inp	82308D	20.2	12.2	-8.000	other
+./Simon_EPA/Session43_Clocktime_Pump_Rules.inp	82308D	20.2	12.2	-8.000	other
+./Hydraulics/4687079-extran_pid_3_master.inp	82309a	30.36	23.2	-7.160	other
+./XPSWMM/TGAB863.inp	236	27.61	37.6	9.990	other
+./SWMM5_NCIMM/timeoff.inp	15009E	63.5	36.41	-27.090	force main
+./XPSWMM/WINDSOR.inp	7S20	114.68	111.64	-3.040	other
+./EPA/InflowOrificeRule.inp	82309a	25.33	23.45	-1.880	other
+./NCIMM_Training/Session_4_50_Examples/Session61_InflowOrificeRule.inp	82309a	25.33	23.45	-1.880	other
+./Simon_EPA/Session61_InflowOrificeRule.inp	82309a	25.33	23.45	-1.880	other
+./SWMM5_NCIMM/orifice_closing_rules.INP	82309a	25.28	23.39	-1.890	other
+./Hydraulics/linear_vsp_pump.inp	82309a	30.35	23.2	-7.150	other
+./Hydraulics/transect_example.inp	82308d	8.6	2.22	-6.380	other
+./Hydraulics/Master_Extran_Orifice_Control.inp	82309a	30.35	23.2	-7.150	other
+./Hydraulics/PID extran_master_swmm34_example_SW5.inp	82309a	34.66	21.92	-12.740	other
+./Training/Exercise0_PID extran_master_swmm34_example_SW5.inp	82309a	34.66	21.92	-12.740	other
+./Simon_EPA/Session40_PID extran_master_swmm34_example_SW5.inp	82309a	34.66	21.92	-12.740	other
+./XPSWMM/STBRY3A.inp	SK0072	6.93	3.61	-3.320	other
+./Hydraulics/manifold_pumps.inp	18	362.39	194.2	-168.190	force main
+./Hydraulics/HRSDtest_cim_7.inp	1	123.87	122.8	-1.070	force main
+./XPSWMM/OH10191A.inp	TG-9ATa	11.97	4.71	-7.260	other
+./XPSWMM/WINDBACK.inp	7C59	282.72	274.25	-8.470	other
+./XPSWMM/MAC.inp	35	24.1	0.05	-24.050	other
+./XPSWMM/LONGDA3.inp	5310	115.5	107.19	-8.310	other
+./EPA/Flat_FM_SeaLevel.inp	JCT-31A1	146.96	26.39	-120.570	force main
+./Hydraulics/72_H&H_Elements.inp	J14	566.42	555.17	-11.250	other
+./XPSWMM/CRW-JL80.inp	KEEFER	32.63	1.02	-31.610	other
+./SWMM5_NCIMM/276_Nodes.inp	09301011R0	24.25	8.54	-15.710	other
+./OWA_USER/user3_egg_trunk.inp	SCANOUT1	8.95	2.54	-6.410	other
+./OWA_USER/user3.inp	SCANOUT1	8.95	2.54	-6.410	other
+./Semi_Real_Models/375_H&H_Elements.inp	SPJ118	455.0	109.47	-345.530	force main
+./Hydrology/Simple_4_Sub_H&H.inp	379778	4.94	3.25	-1.690	other
+./SWMM5_NCIMM/392_Nodes.inp	5451115	16.0	6.55	-9.450	other
+./Semi_Real_Models/305_H&H_Elements (1).inp	ST-204A	91.15	32.78	-58.370	force main
+./SWMM5_1_014_Bug_Examples/bug20_complicated.inp	MH124	8.26	3.39	-4.870	other
+./Simon_EPA/Session25_Greenville_6LIDControls_All_LID_Usage.inp	JCT-156	25.65	15.37	-10.280	force main
+./SWMM5_NCIMM/108_Pumps_FM.inp	000460A	212.13	17.38	-194.750	force main
+./Simon_EPA/Session36_221_H&H_SI_Units_Elements.inp	R014414	4.87	2.89	-1.980	other

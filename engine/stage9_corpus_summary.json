@@ -1,0 +1,228 @@
+{
+ "models": 3125,
+ "ran": 2744,
+ "both_error": 381,
+ "status_differs": [],
+ "errors": [
+  [
+   "ERROR 205: invalid keyword  at line 30 o",
+   97
+  ],
+  [
+   "ERROR 235: invalid infiltration paramete",
+   32
+  ],
+  [
+   "ERROR 205: invalid keyword  at line 18 o",
+   31
+  ],
+  [
+   "ERROR 205: invalid keyword  at line 20 o",
+   26
+  ],
+  [
+   "ERROR 317: cannot open rainfall data fil",
+   22
+  ],
+  [
+   "ERROR 205: invalid keyword QUALITY_SOLVE",
+   15
+  ]
+ ],
+ "changed01": 427,
+ "changed1": 318,
+ "changed1_up": 26,
+ "changed5": 158,
+ "cont_worse": 79,
+ "cont_better": 121,
+ "cont_same": 2459,
+ "cont_gt1_stock": 1114,
+ "cont_gt1_patched": 1092,
+ "cont_gt5_stock": 783,
+ "cont_gt5_patched": 776,
+ "worst_worse": [
+  [
+   "./XPSWMM/TG1N2.inp",
+   "-31159.851",
+   "-249845.597"
+  ],
+  [
+   "./XPSWMM/TG91N10.inp",
+   "-31159.851",
+   "-249845.596"
+  ],
+  [
+   "./XPSWMM/LYNCHTR.inp",
+   "-4035.735",
+   "-129045.803"
+  ],
+  [
+   "./XPSWMM/LYNCH.inp",
+   "-4035.735",
+   "-129045.803"
+  ],
+  [
+   "./XPSWMM/TG88N10.inp",
+   "-881.498",
+   "-28565.140"
+  ],
+  [
+   "./XPSWMM/TG91N20.inp",
+   "-881.498",
+   "-28565.140"
+  ],
+  [
+   "./XPSWMM/TG4-51_N.inp",
+   "-1231.392",
+   "-18360.587"
+  ],
+  [
+   "./XPSWMM/CHUTE.inp",
+   "-54739.100",
+   "-62149.803"
+  ]
+ ],
+ "best_better": [
+  [
+   "./XPSWMM/ERICMW.inp",
+   "-224882.851",
+   "-88009.186"
+  ],
+  [
+   "./XPSWMM/TGAB88.inp",
+   "-85947.467",
+   "-2260.061"
+  ],
+  [
+   "./XPSWMM/TGAB863.inp",
+   "-83943.470",
+   "-25500.339"
+  ],
+  [
+   "./XPSWMM/RAILWY1.inp",
+   "-130172.305",
+   "-127049.760"
+  ],
+  [
+   "./XPSWMM/RAILWY2.inp",
+   "-130172.305",
+   "-127049.760"
+  ]
+ ],
+ "largest_change": [
+  [
+   "./Hydraulics/10000FootSurchargeDepth.inp",
+   "4",
+   "84905.08",
+   "14197.08",
+   "-70708.000"
+  ],
+  [
+   "./EPA/10000FootSurchargeDepth.inp",
+   "4",
+   "84905.08",
+   "14197.08",
+   "-70708.000"
+  ],
+  [
+   "./SWMM5_NCIMM/14_Pumps.inp",
+   "85",
+   "1006.03",
+   "11.42",
+   "-994.610"
+  ],
+  [
+   "./SWMM5_NCIMM/si_nippean.inp",
+   "PN_060",
+   "999.99",
+   "50.01",
+   "-949.980"
+  ],
+  [
+   "./EPA/air_release_valve.inp",
+   "40",
+   "1005.0",
+   "251.6",
+   "-753.400"
+  ],
+  [
+   "./Hydraulics/air_release_valve.inp",
+   "40",
+   "1005.0",
+   "251.6",
+   "-753.400"
+  ],
+  [
+   "./NCIMM_Training/Session_4_50_Examples/Session67_EPANET_SWMM Hazen Williams comparison.inp",
+   "8",
+   "769.86",
+   "160.64",
+   "-609.220"
+  ],
+  [
+   "./Training/Exercise7_EPANET_SWMM Hazen Williams comparison.inp",
+   "8",
+   "769.86",
+   "160.64",
+   "-609.220"
+  ],
+  [
+   "./Simon_EPA/Session67_EPANET_SWMM Hazen Williams comparison.inp",
+   "8",
+   "769.86",
+   "160.64",
+   "-609.220"
+  ],
+  [
+   "./OWA_EXTRAN/EPANET_SWMMHazenWilliamscomparison.inp",
+   "8",
+   "767.1",
+   "160.37",
+   "-606.730"
+  ]
+ ],
+ "by_folder": [
+  [
+   "EPA",
+   60
+  ],
+  [
+   "Hydraulics",
+   58
+  ],
+  [
+   "SWMM5_NCIMM",
+   47
+  ],
+  [
+   "XPSWMM",
+   40
+  ],
+  [
+   "OWA_USER",
+   32
+  ],
+  [
+   "Simon_EPA",
+   15
+  ],
+  [
+   "OpenSWMM_Code_Review_2026",
+   13
+  ],
+  [
+   "NCIMM_Training",
+   12
+  ],
+  [
+   "Training",
+   12
+  ],
+  [
+   "OWA_EXTRAN",
+   8
+  ]
+ ],
+ "seconds_stock": 5823,
+ "seconds_patched": 5497
+}

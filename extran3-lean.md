@@ -1,6 +1,6 @@
 ---
 name: extran3-lean
-version: 0.8.0
+version: 0.9.0
 date: 2026-12-13
 author: Robert Dickinson
 subject: EXTRAN III (SWMM Version III Extended Transport block), CDM listing dated 20-MAY-81
@@ -227,6 +227,31 @@ Two programs (`engine/stage8_cross.tsv`), mean largest junction peak-depth diffe
 
 Not covered: other MIN_SURFAREA values; SLOT method, storage units, ponded nodes; free-surface junction MinSurfArea still not counted as volume (as released); water quality; 1729 corpus; OpenSWMM 6.
 
+## Stage 9: the 1729 corpus, manhole area, water quality
+
+Corpus SWMMBobSWMM6/1729-SWMM5-Models-2030 (commit 15e3cf86): 4,540 .inp; 4,039 DYNWAVE with SURCHARGE_METHOD EXTRAN; 3,954 of those up to 5 MB. Run (`engine/corpus_run.py`, 300 s limit per run, input read in place): all 3,018 up to 60 KB, 107 of the 936 larger (size-spread sample). Results `engine/stage9_corpus.tsv`, `stage9_corpus_summary.json`.
+
+| | count |
+|---|---|
+| models run | 3,125 |
+| input error in both builds (same error) | 381 |
+| run as released, fail patched | 0 |
+| ran in both | 2,744 |
+| peak change >= 0.1 ft / >= 1 ft / >= 5 ft | 427 / 318 / 158 |
+| >= 1 ft lower / higher | 292 / 26 |
+| continuity better / worse / same | 121 / 79 / 2,459 |
+| continuity > 1 %: released / patched | 1,114 / 1,092 |
+| continuity > 5 %: released / patched | 783 / 776 |
+| run time released / patched, s | 5,823 / 5,497 |
+
+Moved >= 1 ft by kind of node (`stage9_corpus_moved.tsv`): other 227 down, 26 up; FORCE_MAIN junction 62 down; junction 100 ft deep or more 3 down. Examples: 10000FootSurchargeDepth 84,905 to 14,197 ft; si_nippean 999.99 to 50.01; TR23SAVG 173.54 to 47.15; master_extran_with_storage 82309A 29.34 to 16.37 (not traced); XPSWMM/031000 node 32 0.05 to 576.25 (offsets given as elevations under LINK_OFFSETS DEPTH; same in storage-only build). EPANET_SWMM Hazen Williams comparison (1,000-ft junctions, FORCE_MAIN 0.333 ft, FIXED outfall 970, MIN_SURFAREA 12.557): max depth at 2 h released 767 to 811 ft, patched 160 to 350 ft, both still rising; manhole 12.557 ft2 x 960 ft = 12,000 ft3 per junction.
+
+Manhole area (`stage9_area.tsv`, MIN_SURFAREA 1 / 4 / 12.566 / 50 / 200 ft2): EXAM59 move between 8 and 100 trials released 48.33 ft at every area; patched 7.81 / 0.00 / 0.01 / 0.03 / 0.02 ft (node of largest move). EXAM67 10003 at 8 trials patched 17.78 / 17.60 / 17.17 / 16.56 / 14.93 ft. surcharge_bc_example continuity released -2.00 / -2.00 / -1.93 / 7.56 / 36.59 %, patched -1.74 / -2.09 / -0.63 / 7.38 / 10.62 %.
+
+Water quality (`stage9_quality.tsv`): 20 changed models with pollutants; quality continuity unchanged within 0.5 point except 4: runoff47 x3 (worst 3.71 % released, 6.55 % patched) and 2015_Simple_Yet_Interesting_Network (one pollutant better, one worse).
+
+Not covered: 829 larger corpus models (likely the real networks); no reference answers in the corpus; manhole as its own option not built.
+
 ## The workbench's ten defects in Lean
 
 Confirmed: 1 (`trap_printed_ge_fixed`), 3 (`rect_printed_ge_8_true`), 4 (`head86_as_printed`),
@@ -276,6 +301,7 @@ Fortran says rests on reading the two side by side. Bob is responsible for what 
 
 ## Changes
 
+- `0.9.0 (2026-12-14)`: stage 9: patched SWMM 5.2.4 on 3,125 corpus models (0 new failures, 318 peaks moved a foot or more, 292 of them down; continuity better 121, worse 79); manhole area sweep; water quality; pressure-network models show MIN_SURFAREA should not be reused as the manhole.
 - `0.8.0 (2026-12-14)`: stage 8: SWMM 5 junctions hold no volume, so the manhole water went uncounted; swmm524_manhole.patch counts it. Continuity better than released (over 1 %: 44 vs 49 models); pass dependence 39 to 11; the two programs with storage agree to 1.36 ft mean (3.56 without).
 - `0.7.0 (2026-12-14)`: stage 7: the storage term put into SWMM 5.2.4 (trial build); EXAM59 settles at 52.11 to 52.13 ft at every step and trial limit from 8 up; pass dependence across 164 models 39 to 11; continuity worse in 42 models.
 - `0.6.0 (2026-12-13)`: stage 6: neither program converges in the time step on EXAM59; trial engine with a 12.566-ft2 manhole at surcharged junctions converges in step and passes (52.03 to 52.14 ft) and cuts pass dependence from 28 decks to 6; storage theorems in `Iteration.lean` (173 theorems).

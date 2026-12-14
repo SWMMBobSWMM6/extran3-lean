@@ -306,3 +306,21 @@ if 'swmm_volume' in S:
     ax[1].set_xlabel('mean over 164 decks of the largest peak-depth\ndifference between the two programs, ft')
     fig.tight_layout(); fig.savefig('doc/figs/stage8.png'); plt.close(fig)
     print('stage 8 figure')
+
+# ---------------- stage 9: the 1729 corpus ----------------
+S = json.load(open('engine/summary.json'))
+if 'corpus' in S:
+    import csv as _csv
+    R = [r for r in _csv.DictReader(open('engine/stage9_corpus.tsv'), delimiter='\t') if r['stock_status'] == 'ok' and r['patched_status'] == 'ok' and r['maxchange']]
+    fig, ax = plt.subplots(1, 1, figsize=(6.0, 4.2))
+    lo = 0.01; cl = lambda x: max(x, lo)
+    xs = [float(r['stock_depth']) for r in R]; ys = [float(r['patched_depth']) for r in R]; ch = [float(r['maxchange']) for r in R]
+    col = ['#c9ced6' if abs(c) < .1 else BLUE if c < 0 else RED for c in ch]
+    ax.scatter([cl(x) for x in xs], [cl(y) for y in ys], s=9, c=col)
+    ax.plot([lo, 1e5], [lo, 1e5], color=GREY, lw=.8)
+    ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlim(lo, 1e5); ax.set_ylim(lo, 1e5)
+    ax.set_xlabel('SWMM 5.2.4 as released: peak depth, ft\n(at the node that changes most in each model)'); ax.set_ylabel('with swmm524_manhole.patch, ft')
+    C = S['corpus']
+    ax.text(0.015, 3e3, f"{C['ran']} corpus models run in both\n{C['changed01']} change by 0.1 ft or more\n{C['changed1'] - C['changed1_up']} lower by a foot or more (blue)\n{C['changed1_up']} higher by a foot or more (red)", fontsize=8)
+    fig.tight_layout(); fig.savefig('doc/figs/stage9.png'); plt.close(fig)
+    print('stage 9 figure')

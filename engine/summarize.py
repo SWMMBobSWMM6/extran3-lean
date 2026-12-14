@@ -192,3 +192,20 @@ if os.path.exists('engine/stage8_swmm_volume_trials.tsv'):
                         'cross': {k: cs(k) for k in ('fixed_vs_stock', 'storage_vs_stock', 'storage_vs_swmmstorage', 'fixed_vs_swmmstorage')}}
     json.dump(clean(S), open('engine/summary.json', 'w'), indent=1, allow_nan=False)
     print('stage 8:', S['swmm_volume'])
+
+# ---- stage 9: the 1729 corpus, manhole area, quality (engine/stage9_*) ----
+if os.path.exists('engine/stage9_corpus_summary.json'):
+    S = json.load(open('engine/summary.json'))
+    C = json.load(open('engine/stage9_corpus_summary.json'))
+    M = rd('engine/stage9_corpus_moved.tsv')
+    import collections as _c
+    kinds = _c.Counter((r['kind'], 'up' if g(r['change']) > 0 else 'down') for r in M)
+    C['kinds'] = {f'{k[0]}|{k[1]}': v for k, v in kinds.items()}
+    A = rd('engine/stage9_area.tsv')
+    C['area'] = [{'model': r['model'], 'build': r['build'], 'area': r['area_ft2'], 'move': g(r['move']), 'cont8': g(r['cont8'])} for r in A]
+    Q = rd('engine/stage9_quality.tsv')
+    C['quality'] = {'models': len(Q), 'worse': sum(1 for r in Q if r['stock_quality_cont'] and r['patched_quality_cont'] and
+                    max(abs(float(x)) for x in r['patched_quality_cont'].split()) > max(abs(float(x)) for x in r['stock_quality_cont'].split()) + 0.5)}
+    S['corpus'] = C
+    json.dump(clean(S), open('engine/summary.json', 'w'), indent=1, allow_nan=False)
+    print('stage 9:', C['kinds'], C['quality'])
