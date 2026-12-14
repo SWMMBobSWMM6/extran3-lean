@@ -1,5 +1,5 @@
 name = "extran3-lean"
-version = "0.9.0"
+version = "0.9.1"
 defaultTargets = ["Extran3"]
 
 [[lean_lib]]

@@ -2,7 +2,7 @@
 
 Lean 4 proofs about EXTRAN III, the Extended Transport block of SWMM Version III
 (Camp Dresser & McKee, 1981), with the compiled program run beside them and EPA SWMM 5.2.4 as an outside reference.
-Stages 1 to 9, v0.9.0, 14 December 2026.
+Stages 1 to 9, v0.9.1, 14 December 2026.
 
 The Fortran is the listing printed in the 1981 user's manual, as transcribed in the
 EXTRAN III reconstruction project (`port/` of `extran3-1981.zip`). Each Lean file quotes the

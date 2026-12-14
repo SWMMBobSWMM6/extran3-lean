@@ -1,7 +1,7 @@
 ---
 name: extran3-lean
-version: 0.9.0
-date: 2026-12-13
+version: 0.9.1
+date: 2026-12-14
 author: Robert Dickinson
 subject: EXTRAN III (SWMM Version III Extended Transport block), CDM listing dated 20-MAY-81
 source: port/ of extran3-1981.zip (the listing of manual pp. 167-228, transcribed from OCR); port_fixed/ for the bugs-fixed build
@@ -301,6 +301,7 @@ Fortran says rests on reading the two side by side. Bob is responsible for what 
 
 ## Changes
 
+- `0.9.1 (2026-12-14)`: findings document: one-paragraph summary rewritten as a paragraph with a table of the nine stages; stale stage 3 and stage 7 statements marked as superseded; progress table and date corrected.
 - `0.9.0 (2026-12-14)`: stage 9: patched SWMM 5.2.4 on 3,125 corpus models (0 new failures, 318 peaks moved a foot or more, 292 of them down; continuity better 121, worse 79); manhole area sweep; water quality; pressure-network models show MIN_SURFAREA should not be reused as the manhole.
 - `0.8.0 (2026-12-14)`: stage 8: SWMM 5 junctions hold no volume, so the manhole water went uncounted; swmm524_manhole.patch counts it. Continuity better than released (over 1 %: 44 vs 49 models); pass dependence 39 to 11; the two programs with storage agree to 1.36 ft mean (3.56 without).
 - `0.7.0 (2026-12-14)`: stage 7: the storage term put into SWMM 5.2.4 (trial build); EXAM59 settles at 52.11 to 52.13 ft at every step and trial limit from 8 up; pass dependence across 164 models 39 to 11; continuity worse in 42 models.
